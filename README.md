@@ -166,10 +166,17 @@ nothing can be taken out twice.
 A new console needs an entry in `ConsoleType` and `ConsoleSystem`, a texture and an ingredient in
 `tools/make_resources.py`, and names in the language files.
 
+### Releases
+
+Set `version` in `gradle.properties`, write `.github/release-notes.md` and push a tag such as `v0.1.0`. GitHub then
+builds the mod and prepares the release as a draft.
+
 ### Tests
 
 `./gradlew runClientGameTest` starts the real game and puts screenshots into
-`build/run/clientGameTest/screenshots/`. Environment variables choose what else is tested:
+`build/run/clientGameTest/screenshots/`. `./gradlew runProductionGameTest`
+runs the same tests with the finished jar, started the way the launcher does it. Environment variables choose what else
+is tested:
 
 | Variable | Effect |
 |---|---|

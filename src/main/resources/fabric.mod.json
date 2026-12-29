@@ -3,8 +3,13 @@
 	"id": "crtconsole",
 	"version": "${version}",
 	"name": "CRT Console",
-	"description": "An old CRT television with a game console. Runs real console games through libretro cores.",
-	"authors": [],
+	"description": "Old televisions that play console games, a wall of blocks for the Game Boy, a PC with a second Minecraft on it, and rifts between the two.",
+	"authors": ["d0m1n1kr"],
+	"contact": {
+		"homepage": "https://d0m1n1kr.github.io/minecraft-inception-mod/",
+		"sources": "https://github.com/d0m1n1kr/minecraft-inception-mod",
+		"issues": "https://github.com/d0m1n1kr/minecraft-inception-mod/issues"
+	},
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {

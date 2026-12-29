@@ -32,6 +32,23 @@ dependencies {
 	// Unpacks 7z archives together with commons-compress, which Minecraft ships. Goes into the mod jar.
 	implementation "org.tukaani:xz:${project.xz_version}"
 	include "org.tukaani:xz:${project.xz_version}"
+
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	productionRuntimeMods fabricApi.module("fabric-client-gametest-api-v1", project.fabric_api_version)
+}
+
+// The tests as a mod of their own, to run them on the finished jar.
+tasks.register("gametestJar", Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = "gametest"
+	destinationDirectory = layout.buildDirectory.dir("gametest")
+}
+
+// Runs the tests with the finished jar, the way the launcher starts the game: ./gradlew runProductionGameTest
+tasks.register("runProductionGameTest", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from(tasks.named("gametestJar"))
+	jvmArgs.add("-Dfabric.client.gametest")
+	runDir = layout.buildDirectory.dir("run/productionGameTest")
 }
 
 processResources {

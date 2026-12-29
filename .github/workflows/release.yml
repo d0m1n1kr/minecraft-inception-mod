@@ -1,0 +1,30 @@
+# A tag such as v0.1.0 builds the mod and prepares a release as a draft. Someone looks at it and publishes it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: The tag must match the version in gradle.properties
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version=//p' gradle.properties)"
+      - run: ./gradlew build
+      - name: Prepare the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar="build/libs/crtconsole-${GITHUB_REF_NAME#v}.jar"
+          sha256sum "$jar"
+          gh release create "$GITHUB_REF_NAME" "$jar" --draft --verify-tag \
+            --title "CRT Console ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
