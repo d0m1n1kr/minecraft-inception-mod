@@ -97,6 +97,24 @@ final class RiftTest {
 		context.waitTicks(20);
 		context.takeScreenshot("rift_figure_back_in_its_place");
 
+		// Sitting at the PC, walk the figure itself out: the outer body comes to the rift and keeps its things.
+		PcClientTest.command(context, "tp @s 8.5 250 8.5"); // Commands work only near the player.
+		context.waitTicks(40);
+		PcClientTest.command(context, "fill 6 200 6 10 200 10 minecraft:stone");
+		PcClientTest.command(context, "setblock 8 201 8 crtconsole:rift[outward=true]");
+		PcClientTest.command(context, "setblock 8 202 8 crtconsole:rift[outward=true,half=upper]");
+		PcClientTest.command(context, "tp @s 8.5 201 8.5");
+		context.waitFor(minecraft -> minecraft.gui.screen() == null, 200);
+		context.waitTicks(20);
+		world.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			if (player.getInventory().countItem(Items.EMERALD) != 3 || player.getInventory().countItem(Items.DIRT) != 5 || !player.blockPosition().equals(new BlockPos(8, 201, 8))) {
+				throw new AssertionError("Own things and those from inside should be together, at the same place as inside");
+			}
+		});
+		context.runOnClient(_ -> PcManager.get().use(pc));
+		context.waitTicks(20);
+
 		// Die over there: wake up at home without the things, which lie where it happened.
 		context.getInput().pressKey(InputConstants.KEY_F12);
 		context.waitFor(minecraft -> minecraft.gui.screen() == null);
@@ -115,7 +133,8 @@ final class RiftTest {
 		world.getServer().runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			if (!player.isAlive() || !player.getInventory().isEmpty() || !player.blockPosition().equals(rift)) {
-				throw new AssertionError("The traveller should wake up at the rift, without the things");
+				throw new AssertionError("The traveller should wake up at the rift, without the things, not at " + player.blockPosition()
+					+ ", alive " + player.isAlive() + ", with " + player.getInventory().getNonEquipmentItems());
 			}
 		});
 		context.runOnClient(_ -> PcManager.get().use(pc));

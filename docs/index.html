@@ -44,6 +44,8 @@ nav .name { flex: 1 0 100%; font-family: var(--mono); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
 .button { display: inline-block; padding: .7rem 1.25rem; border-radius: 4px; font-weight: 650; text-decoration: none; background: #15121f; color: #fff; }
 .button:hover { background: #2c2544; }
+.button.light { background: var(--text); color: var(--night); }
+.button.light:hover { background: #fff; color: var(--night); }
 .button.plain { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .button.plain:hover { background: #15121f; color: #fff; }
 .hero img { width: 100%; min-height: 17rem; object-fit: cover; object-position: 50% 100%; }
@@ -73,7 +75,6 @@ figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
 .pair img { width: 5rem; image-rendering: pixelated; border-radius: 3px; }
 .pair h3 { margin-top: 1rem; font-size: 1.35rem; }
 .pair p { margin-top: .6rem; color: var(--dim); }
-pre { margin: 1.5rem 0 0; padding: 1.1rem 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; font: .95rem/1.6 var(--mono); }
 .plainlist { margin: 1.5rem 0 0; padding-left: 1.2rem; color: var(--dim); max-width: 62ch; }
 .plainlist li + li { margin-top: .5rem; }
 .plainlist strong { color: var(--text); }
@@ -192,15 +193,21 @@ footer p + p { margin-top: .6rem; }
 <section id="start" class="band">
   <div class="wrap">
     <h2>Get started</h2>
-    <p>There is no ready-made download yet. With Java 25 installed, build and start it from the source:</p>
-<pre><code>git clone https://github.com/d0m1n1kr/minecraft-inception-mod.git
-cd minecraft-inception-mod
-./gradlew runClient</code></pre>
+    <p>You need Minecraft Java Edition 26.4.1.</p>
+    <ol class="plainlist">
+      <li>Install <a href="https://fabricmc.net/use/installer/">Fabric</a> for Minecraft 26.4.1.</li>
+      <li>Download the mod from the <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases">releases page</a>, and <a href="https://modrinth.com/mod/fabric-api/versions?g=26.4.1">Fabric API</a>.</li>
+      <li>Put both files into the <code>mods</code> folder of your Minecraft folder, and start the Fabric profile.</li>
+    </ol>
+    <div class="actions">
+      <a class="button light" href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases">Download</a>
+      <a class="button plain" href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/INSTALL.md">Step-by-step guide</a>
+    </div>
     <p>All blocks are in the creative inventory on the page “Game Consoles”, and all but the rift itself can be crafted.</p>
     <ul class="plainlist">
       <li><strong>For the televisions and the canvas</strong> you need your own games and the free emulator cores. The <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">guide</a> takes you through it.</li>
       <li><strong>For the PC and the rifts</strong> you need nothing else. Each extra Minecraft takes about 1.5 GB of memory.</li>
-      <li><strong>This is an early version.</strong> So far it is tested only on a Mac with Apple silicon. Reports from Windows and Linux are welcome.</li>
+      <li><strong>This is an early version.</strong> Back up worlds you care about. So far it is tested only on a Mac with Apple silicon. Reports from Windows and Linux are welcome.</li>
     </ul>
   </div>
 </section>

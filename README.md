@@ -4,7 +4,7 @@ A Fabric mod for Minecraft 26.4.1. Old televisions play real console games, and 
 Minecraft that you can walk into.
 
 **[Project page with pictures](https://d0m1n1kr.github.io/minecraft-inception-mod/)** ·
-**[Set up your own games](ROMS.md)**
+**[Install](INSTALL.md)** · **[Set up your own games](ROMS.md)**
 
 ![A Game Boy picture built from blocks in the Minecraft sky](docs/images/canvas.jpg)
 
@@ -21,17 +21,10 @@ This is an early version, so far tested only on a Mac with Apple silicon.
 
 ## Getting started
 
-You need Java 25.
+1. [Install the mod](INSTALL.md) from the [releases page](https://github.com/d0m1n1kr/minecraft-inception-mod/releases).
+2. For the televisions and the canvas, [set up your own games](ROMS.md). PC, rifts and world chest work right away.
 
-```sh
-./gradlew runClient        # start Minecraft with the mod
-./gradlew build            # build the mod jar into build/libs/
-```
-
-If Gradle does not find your JDK, add its path in `gradle.properties`.
-
-All blocks are in the creative inventory on the page "Game Consoles". PC, rifts and world chest work right away. For
-the televisions and the canvas, follow [ROMS.md](ROMS.md).
+All blocks are in the creative inventory on the page "Game Consoles".
 
 ### Recipes
 
@@ -129,8 +122,10 @@ with everything you carry. **Purple** rifts lead in, to the game on the PC. **Go
 - A lasting rift opens beside the PC. Others are rare: one opens by chance near you every 45 minutes on
   average and closes after three minutes.
 - A **rift shard** opens a rift for three minutes where you use it: inward, or outward if you sneak.
-- You take over the figure in the other game. Its own things are put aside, and it gets them and its old place back when
-  you leave.
+- Going in, you borrow the figure of the inner game. Its own things are put aside, and it gets them and its old place
+  back when you leave.
+- You can also sit at the PC and walk the inner figure out. You are then back in your own body, which keeps its things
+  and gets those the figure carried.
 - "Save and Quit to Title" over there ends the whole game. When you open your world again, you go on over there.
 - Health, hunger and experience do not travel, and the game mode is that of the other world.
 - If you die over there, you wake up at home where you entered the rift. Your things stay where you died.
@@ -150,6 +145,13 @@ nothing can be taken out twice.
 - The Nintendo 64 is rendered on the processor. Cores that need the graphics card do not work.
 
 ## Development
+
+You need Java 25. If Gradle does not find your JDK, add its path in `gradle.properties`.
+
+```sh
+./gradlew runClient        # start Minecraft with the mod
+./gradlew build            # build the mod jar into build/libs/
+```
 
 | Path | Contents |
 |---|---|

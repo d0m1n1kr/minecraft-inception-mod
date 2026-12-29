@@ -55,10 +55,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class RiftTravel {
 	/**
-	 * Kept with the player: "Away" if its owner has left it through a rift; "Home", the place, and
-	 * "Aside", the things, of a figure that a traveller has taken over, and "FromOutside", where that
-	 * one came from, and "Echo", the rift made for their arrival; "Unknown", things this world
-	 * does not know; "Departed", the number of the last departure.
+	 * Kept with the player. A player's own body is always the outer one: who comes out of the inner
+	 * game is back in it. The figure in the inner game is only borrowed by who comes in from outside.
+	 *
+	 * <p>"Away" if the owner of this body is in the inner game; "Home", the place, "Aside", the things,
+	 * and "Echo", the rift made for the arrival, of a borrowed figure; "Unknown", things this world does
+	 * not know; "Departed", the number of the last departure.
 	 */
 	private static final AttachmentType<CompoundTag> STATE = AttachmentRegistry.<CompoundTag>builder()
 		.persistent(CompoundTag.CODEC).copyOnDeath().buildAndRegister(CrtConsole.id("rift"));
@@ -103,7 +105,7 @@ public final class RiftTravel {
 	public static void died(ServerPlayer player) {
 		RiftGate gate = RiftGate.Holder.gate;
 		CompoundTag state = state(player);
-		if (state.contains("Home") && gate != null && gate.isOpen(state.getBooleanOr("FromOutside", true)) && gate.isTraveller(player.getUUID())) {
+		if (state.contains("Home") && gate != null && gate.isOpen(true) && gate.isTraveller(player.getUUID())) {
 			deaths.put(player.getUUID(), new Death(player.level().getServer().getTickCount() + DEATH_TICKS, player.gameMode()));
 		}
 	}
@@ -120,12 +122,11 @@ public final class RiftTravel {
 			}
 			deaths.remove(entry.getKey());
 			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
-			boolean back = player != null && state(player).getBooleanOr("FromOutside", true);
-			if (player != null && gate != null && gate.isOpen(back)) {
+			if (player != null && gate != null && gate.isOpen(true)) {
 				// The traveller may have been quicker with the button, which makes a spectator of them in a hardcore world.
 				player = revive(player);
 				player.setGameMode(entry.getValue().mode());
-				leave(player, null, gate, back);
+				leave(player, null, gate, true);
 			}
 		}
 	}
@@ -183,19 +184,18 @@ public final class RiftTravel {
 		player.getInventory().clearContent();
 		state.remove("Unknown");
 		state.putString("Departed", id);
-		// A traveller who goes back leaves the figure to itself. One who goes on to a third game will
-		// come through here again: the figure waits for them like a body of their own.
-		Optional<CompoundTag> home = state.getBooleanOr("FromOutside", true) == outward ? state.getCompound("Home") : Optional.empty();
+		// Who goes out gives a borrowed figure back. Who goes further in will come through here again,
+		// and the figure waits for them like a body of their own.
+		Optional<CompoundTag> home = outward ? state.getCompound("Home") : Optional.empty();
 		if (home.isPresent()) {
 			ListTag aside = state.getListOrEmpty("Aside").copy();
 			state.remove("Aside");
 			state.remove("Home");
-			state.remove("FromOutside");
 			// Whichever way the traveller leaves, the rift made for them has done its work.
 			state.getCompound("Echo").ifPresent(echo -> closeEcho(level(server, echo), blockPos(echo)));
 			state.remove("Echo");
 			unpack(server, player, aside, state);
-		} else {
+		} else if (!outward) {
 			state.putBoolean("Away", true);
 		}
 		player.setAttached(STATE, state);
@@ -207,6 +207,7 @@ public final class RiftTravel {
 			player.teleportTo(level(server, place), place.getDoubleOr("X", 0), place.getDoubleOr("Y", 64), place.getDoubleOr("Z", 0), Set.of(),
 				place.getFloatOr("Yaw", 0), place.getFloatOr("Pitch", 0), true);
 			player.resetFallDistance();
+			lastInside.put(player.getUUID(), server.getTickCount()); // Its place may be in a rift, which must not take it again.
 			CrtConsole.LOGGER.info("The figure here is back at {}", player.blockPosition().toShortString());
 		}
 		server.getPlayerList().saveAll();
@@ -232,32 +233,31 @@ public final class RiftTravel {
 		player.stopRiding();
 
 		CompoundTag state = state(player);
-		// Home is set already if the games were closed while the traveller was here: what the figure
-		// carries is the traveller's own then, and what they bring now joins it.
-		boolean stillHere = state.contains("Home");
+		// From inside, the traveller comes back into their own body, and what they bring joins what it has.
+		// From outside they borrow the figure here, unless they have it already: if the games were closed
+		// while they were here, what it carries is theirs.
+		boolean borrow = fromOutside && !state.contains("Home");
 		ListTag aside = state.getListOrEmpty("Aside").copy();
 		try {
-			if (!stillHere) {
+			if (borrow) {
 				aside.addAll(pack(server, player.getInventory()));
 			}
 		} catch (IOException e) {
 			CrtConsole.LOGGER.error("Cannot put the figure's own things aside", e);
 			return; // Nothing has changed yet, and the traveller's things are still in the file.
 		}
-		if (!stillHere) {
+		if (borrow) {
 			player.getInventory().clearContent();
 		}
 		if (!aside.isEmpty()) {
 			state.put("Aside", aside);
 		}
 		state.remove("Departed");
-		boolean ownBody = state.getBooleanOr("Away", false);
-		if (ownBody) {
-			state.remove("Away"); // The traveller is back in their own body.
-		} else if (!stillHere) {
+		state.remove("Away");
+		if (borrow) {
 			state.put("Home", place(player, player.getX(), player.getY(), player.getZ()));
-			state.putBoolean("FromOutside", fromOutside);
 		}
+		boolean hadThings = !player.getInventory().isEmpty();
 		unpack(server, player, transit.getListOrEmpty("Items"), state);
 		Optional<CompoundTag> place = transit.getCompound("Place");
 		BlockPos exit = null;
@@ -265,15 +265,17 @@ public final class RiftTravel {
 			ServerLevel level = level(server, place.get());
 			BlockPos wish = blockPos(place.get());
 			exit = prepare(level, wish, fromOutside);
-			if (!ownBody && !stillHere && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
+			if (borrow && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
 				CompoundTag echo = place.get().copy();
 				echo.putDouble("Y", exit.getY());
 				state.put("Echo", echo);
-			} else if (ownBody && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
+			} else if (!fromOutside && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
 				RiftBlock.open(level, exit, RiftBlock.Kind.FADING, fromOutside); // Home again: nobody needs it for the way back.
 			}
 		}
-		player.getInventory().setSelectedSlot(Math.clamp(transit.getIntOr("Selected", 0), 0, 8));
+		if (!hadThings) {
+			player.getInventory().setSelectedSlot(Math.clamp(transit.getIntOr("Selected", 0), 0, 8));
+		}
 		player.setAttached(STATE, state);
 
 		lastInside.put(player.getUUID(), server.getTickCount());
@@ -299,8 +301,25 @@ public final class RiftTravel {
 		return state(player).getBooleanOr("Away", false);
 	}
 
+	/** An earlier version took the outer body for a borrowed one when someone came out of the inner game: puts that right. */
+	private static void giveBackOwnThings(ServerPlayer player) {
+		CompoundTag state = state(player);
+		if (state.getBooleanOr("FromOutside", true)) {
+			return;
+		}
+		ListTag aside = state.getListOrEmpty("Aside").copy();
+		for (String key : new String[] {"FromOutside", "Home", "Aside", "Echo"}) {
+			state.remove(key);
+		}
+		unpack(player.level().getServer(), player, aside, state);
+		player.setAttached(STATE, state);
+		CrtConsole.LOGGER.info("Gave {} stacks back that were put aside", aside.size());
+	}
+
 	/** Gives a player's things back if they left through a rift and never arrived. */
 	public static void joined(ServerPlayer player) {
+		giveBackOwnThings(player);
+		lastInside.put(player.getUUID(), player.level().getServer().getTickCount()); // Whoever stands in a rift has to step out first.
 		if (!player.isAlive() && state(player).contains("Home")) {
 			// A traveller who quit on the death screen. The other game needs a moment until it can take them.
 			deaths.put(player.getUUID(), new Death(player.level().getServer().getTickCount() + 5 * DEATH_TICKS, player.gameMode()));

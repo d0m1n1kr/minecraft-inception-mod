@@ -26,5 +26,9 @@ jobs:
         run: |
           jar="build/libs/crtconsole-${GITHUB_REF_NAME#v}.jar"
           sha256sum "$jar"
+          # A draft of an earlier try gives way; a published release never does.
+          if [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            gh release delete "$GITHUB_REF_NAME" --yes
+          fi
           gh release create "$GITHUB_REF_NAME" "$jar" --draft --verify-tag \
             --title "CRT Console ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
