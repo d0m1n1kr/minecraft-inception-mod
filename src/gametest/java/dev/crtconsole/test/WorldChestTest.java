@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
 public class WorldChestTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("CRTCONSOLE_TEST_PC") != null) {
+		if (System.getenv("CRTCONSOLE_TEST_PC") != null || System.getenv("CRTCONSOLE_SHOWCASE") != null) {
 			return;
 		}
 		clear();

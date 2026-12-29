@@ -1,199 +1,179 @@
 # CRT Console
 
-Ein Fabric-Mod für Minecraft 26.4.1: alte Röhrenfernseher mit Spielkonsole als Block. Die Konsolen spielen
-echte Spiele. Die Emulation übernehmen libretro-Kerne, die der Mod als native Bibliotheken lädt; das Bild
-erscheint auf dem Fernseher in der Welt, der Ton kommt vom Block.
+A Fabric mod for Minecraft 26.4.1. Old televisions play real console games, and the PC on your desk runs a second
+Minecraft that you can walk into.
 
-Dazu gibt es eine riesige Leinwand aus Blöcken für den Game Boy, einen PC, auf dem ein zweites Minecraft läuft, Risse,
-durch die man zwischen beiden Spielen wechselt, und eine Kiste mit demselben Inhalt in allen Welten.
+**[Project page with pictures](https://d0m1n1kr.github.io/minecraft-inception-mod/)** ·
+**[Set up your own games](ROMS.md)**
 
-**Spiele, Emulator-Kerne und BIOS-Dateien sind nicht enthalten.** Wohin du deine eigenen legst, steht in der
-[Anleitung für eigene Spiele](ROMS.md).
+![A Game Boy picture built from blocks in the Minecraft sky](docs/images/canvas.jpg)
 
-## Konsolen
+- **Televisions** for eight consoles. Emulation is done by libretro cores; the picture is on the television in the
+  world, and the sound comes from the block.
+- **Block canvas:** Game Boy games as a wall of 160 × 144 blocks in the sky.
+- **PC:** runs a second, real Minecraft.
+- **Rifts:** walk from one Minecraft into the other, with everything you carry.
+- **World chest:** the same contents in every world.
 
-| Konsole | Ordner | Kern | Spieldateien |
+**Games, emulator cores and BIOS files are not included.**
+
+This is an early version, so far tested only on a Mac with Apple silicon.
+
+## Getting started
+
+You need Java 25.
+
+```sh
+./gradlew runClient        # start Minecraft with the mod
+./gradlew build            # build the mod jar into build/libs/
+```
+
+If Gradle does not find your JDK, add its path in `gradle.properties`.
+
+All blocks are in the creative inventory on the page "Game Consoles". PC, rifts and world chest work right away. For
+the televisions and the canvas, follow [ROMS.md](ROMS.md).
+
+### Recipes
+
+| Item | Recipe |
+|---|---|
+| Television, canvas, PC | top row: three iron ingots; middle row: glass pane, *ingredient*, iron ingot; bottom row: three planks |
+| World chest | chest in the middle, ender pearls on the four sides, obsidian in the corners |
+| Rift shard | ender pearl, amethyst shard and redstone, in any arrangement |
+
+The *ingredient* is redstone for the Super Nintendo, red dye for the NES, lime dye for the Game Boy, purple dye for the
+Game Boy Advance, a gold ingot for the Nintendo 64, quartz for the Nintendo DS, the music disc "13" for the Mega-CD,
+orange dye for the Atari 7800, light gray concrete for the canvas and a crafting table for the PC.
+
+## Televisions
+
+![Televisions with different consoles](docs/images/televisions.jpg)
+
+Right-click a television, type part of a game's name and press Enter. The console stays on when you put the controller
+down. It pauses when you are more than 32 blocks away and goes off when its block is broken.
+
+| Console | Folder | Core | Game files |
 |---|---|---|---|
-| Super Nintendo | `snes` | `snes9x` | `.sfc` `.smc` `.swc` `.fig`, auch in zip/7z |
-| Nintendo Entertainment System | `nes` | `fceumm` | `.nes` `.unf`, auch in zip/7z |
-| Game Boy und Game Boy Color | `gb` | `gambatte` | `.gb` `.gbc`, auch in zip/7z |
-| Game Boy Advance | `gba` | `mgba` | `.gba`, auch in zip/7z |
-| Nintendo 64 | `n64` | `mupen64plus_next` | `.n64` `.z64` `.v64`, auch in zip/7z |
+| Super Nintendo | `snes` | `snes9x` | `.sfc` `.smc` `.swc` `.fig`, also in zip/7z |
+| NES | `nes` | `fceumm` | `.nes` `.unf` `.unif`, also in zip/7z |
+| Game Boy and Game Boy Color | `gb` | `gambatte` | `.gb` `.gbc`, also in zip/7z |
+| Game Boy Advance | `gba` | `mgba` | `.gba`, also in zip/7z |
+| Nintendo 64 | `n64` | `mupen64plus_next` | `.n64` `.z64` `.v64`, also in zip/7z |
 | Nintendo DS | `nds` | `desmume` | `.nds` |
-| Sega Mega-CD | `megacd` | `genesis_plus_gx` | `.cue` (mit den Spurdateien daneben), `.chd`; auch Mega-Drive-Module `.md` `.gen` `.smd` |
-| Atari 7800 | `a7800` | `prosystem` | `.a78`, auch in zip/7z |
+| Sega Mega-CD | `megacd` | `genesis_plus_gx` | `.cue` with its track files, `.chd`; also Mega Drive cartridges `.md` `.gen` `.smd` |
+| Atari 7800 | `a7800` | `prosystem` | `.a78`, also in zip/7z |
 
-Liegen in einem Archiv mehrere Fassungen eines Spiels, wird die beste genommen: zuerst eine als geprüft
-markierte (`[!]`), sonst eine ohne Vermerk.
+If an archive holds several versions of a game, the best one is used: first one marked as verified (`[!]`), else one
+without remarks.
 
-## Block-Leinwand
+### Controls
 
-Die „Block-Leinwand (Game Boy)“ zeigt das Bild als riesige Wand aus Blöcken am Himmel, ein Block je Pixel
-(160 × 144). Die hellste Graustufe bleibt leer, der Himmel ist der Hintergrund. Game-Boy-Color-Spiele werden
-nach Helligkeit in die vier Stufen umgerechnet.
+Keys go by their position on the keyboard, not by the letter printed on them. I J K L lie like the four buttons on the
+right of a gamepad. The game shows which button is which when it starts.
 
-- Die Wand schwebt 112 Blöcke hinter dem Block, ab 8 Blöcken über ihm. Beim Start dreht sich der Blick dorthin.
-- Die Sichtweite sollte mindestens 10 Chunks betragen. Berge im Weg verdecken einen Teil des Bilds: Die Wand
-  ersetzt nur Luft.
-- Die Blöcke gibt es nur im Client des Spielers. Sie werden nicht gespeichert, haben keine Kollision und
-  verschwinden beim Ausschalten.
-- Die beiden dunkleren Stufen sind zwei Blöcke dick, damit das Bild Tiefe bekommt.
-- Nach Esc bringt ein Klick (links oder rechts) irgendwo auf das Bild zurück ins Spiel, auch aus der Ferne.
-- Das Bild wechselt 20-mal pro Sekunde, das Spiel läuft normal schnell.
-- Die Leinwand benutzt Kern, Spiele und Speicherstände des Game Boy.
+| Key | Function |
+|---|---|
+| Arrow keys or WASD | control pad |
+| I, J, K, L | the four buttons (SNES: X, Y, B, A) |
+| Q, E (also U, O) | shoulder buttons L, R |
+| Enter, Right Shift | Start, Select |
+| Tab | large picture on/off |
+| F5, F8 | save, load state |
+| F9, F10 | reset, power off |
+| Esc | put the controller down; the console keeps running |
+
+- **Nintendo 64:** WASD is the analog stick, the arrow keys are the C buttons, T F G H the control pad, K is A, J is B,
+  Space is Z.
+- **Nintendo DS:** the mouse is the pen on the lower screen, in the large picture.
+
+## Block canvas
+
+The "Block Canvas (Game Boy)" shows its picture as a wall of blocks, one for each pixel. The lightest shade stays
+empty, so the sky is the background. Game Boy Color games are reduced to four shades by brightness.
+
+- The wall floats 112 blocks behind the block, starting 8 blocks above it. Your view turns to it when the game starts.
+- Set your render distance to at least 10 chunks. The wall replaces only air, so hills in the way hide part of it.
+- The blocks exist only on your client. They are never saved, have no collision and vanish when you switch it off.
+- After Esc, click anywhere on the picture to get back into the game.
 
 ## PC
 
-Auf dem Block „PC“ läuft ein zweites, echtes Minecraft (Prototyp). Rechtsklick fährt ihn hoch, dann gehen
-Tastatur und Maus an das zweite Spiel. **F10** wechselt zwischen Spielen auf dem Monitor in der
-Welt und großem Bild. Auf dem Monitor bleibt die Kamera, wie sie ist: Zum Lesen nah davorstellen. **F12** steht vom PC auf, er läuft weiter und zeigt sein Bild auf dem
-Monitor. Aus geht er über „Spiel beenden“ im zweiten Spiel, durch Abbauen oder beim Verlassen der Welt.
+![A PC that runs Minecraft](docs/images/pc.jpg)
 
-- Das zweite Minecraft ist ein eigener Prozess ohne Fenster (800 × 600, 30 Bilder pro Sekunde, bis 2 GB
-  Java-Speicher). Sein Spielordner ist `crtconsole/pc/`, mit eigenen Welten und Einstellungen; beim ersten Start
-  werden die Einstellungen des Spielers übernommen und für wenig Last angepasst.
-- Es läuft nur das Spiel, in dem der Spieler gerade ist: Wer vom PC aufsteht, hält das innere an. Wer durch einen Riss
-  hineingeht, hält das äußere an, und es wird dann auch nicht mehr gezeichnet.
-- Ein PC im PC geht auch, höchstens zwei Ebenen tief. **Umschalt+F10** und **Umschalt+F12** gelten
-  für den inneren PC.
-- Sein Ton kommt vom Block und wird mit der Entfernung leiser (bis 16 Blöcke, Regler „Jukebox/Notenblöcke“).
-- Wenn er nicht startet, steht der Grund in `crtconsole/pc/output.log`.
-- Getestet nur auf macOS. Unter Windows verrät Java die eigene Startzeile meist nicht, dort startet er nicht.
+Right-click the PC to start it. Keyboard and mouse then go to the second Minecraft.
 
-## Weltenkiste
-
-Alle Weltenkisten haben denselben Inhalt: in jeder Welt dieses Spielordners und im Minecraft auf dem PC. So
-kommen Gegenstände von einem Spiel ins andere. Rezept: Truhe in der Mitte, Enderperlen an den vier Seiten,
-Obsidian in den Ecken.
-
-- Der Inhalt liegt in `crtconsole/world_chest.nbt`, nicht in einer Welt. Wer eine Kiste abbaut, verliert nichts.
-- Nur ein Minecraft kann sie gleichzeitig offen haben, damit nichts doppelt herauskommt.
-- Gegenstände, die eine Welt nicht kennt (anderer Mod, anderes Datenpaket), bleiben unsichtbar in der Datei und
-  erscheinen wieder, wo es sie gibt.
-- Trichter kommen nicht an den Inhalt. Auf einem Server teilen sich alle Spieler dieselbe Kiste.
-
-## Risse
-
-Ein Riss verbindet das Minecraft außen mit dem auf dem PC. Wer hineingeht, kommt im anderen Spiel an denselben
-Koordinaten heraus, mit allem, was er bei sich hat. Die Anzeige wechselt, das verlassene Spiel steht still. Durch
-einen Riss geht es zurück.
-
-- **Lila** Risse führen hinein, zum Spiel auf dem PC. **Goldene** führen hinaus, zum Spiel außen herum. Im mittleren
-  von drei Spielen gibt es beide.
-- Beide Spiele brauchen eine offene Einzelspieler-Welt. Sonst führt der Riss ins Leere.
-- Neben dem PC öffnet sich ein dauerhafter Riss, sobald dort eine Welt offen ist. Weitere öffnen sich zufällig in
-  der Nähe des Spielers (im Schnitt alle 5 Minuten, `RiftSpawner`) und schließen sich nach 3 Minuten.
-- Ein **Riss-Splitter** (Enderperle, Amethystscherbe und Redstone, beliebig angeordnet) öffnet dort, wo man ihn
-  benutzt, für 3 Minuten einen Riss: nach innen, mit Schleichen nach außen. Gibt es nur in einer Richtung eine offene
-  Welt, führt er dorthin. Jeder Riss führt genau ein Spiel weiter.
-- Der Reisende übernimmt die Figur des Zielspiels. Was sie bei sich hatte, wird beiseitegelegt. Geht er wieder,
-  bekommt sie es zurück und steht wieder an ihrem alten Platz.
-- Wer eine Welt schließt oder das Spiel beendet, während der PC läuft, macht beim nächsten Öffnen dieser Welt dort
-  weiter: Der PC startet von selbst mit derselben Welt, und wer drüben war, ist wieder drüben. Notiert ist das in
-  `crtconsole_pc.properties` im Ordner der Welt.
-- Wer drüben stirbt, wacht zu Hause auf, wo er in den Riss gegangen ist. Seine Sachen bleiben am Ort des Todes
-  liegen (mit `keepInventory` kommen sie mit). Auch in Hardcore-Welten lebt die Figur drüben weiter.
-- Leben, Hunger und Erfahrung reisen nicht mit, der Spielmodus ist der des Zielspiels.
-- Am Ziel wird nötigenfalls Platz geschaffen oder ein kleiner Boden aus Obsidian gesetzt. Lava
-  wird mit Obsidian ferngehalten. Kisten und Grundgestein
-  bleiben unberührt, dann liegt der Ausgang darüber.
-- Stürzt ein Spiel während des Übergangs ab, bekommt der Spieler seine Sachen beim nächsten Betreten zurück
-  (`crtconsole/rift.nbt`).
-
-## Voraussetzungen
-
-- Java 25 (für Gradle und das Spiel). Der Pfad zum Homebrew-JDK steht in `gradle.properties`.
-- Die libretro-Kerne für das eigene Betriebssystem, z. B. `snes9x_libretro.dylib`, vom
-  [libretro-Buildbot](https://buildbot.libretro.com/nightly/). Sie gehören nicht zum Mod. Einige (snes9x,
-  genesis_plus_gx) dürfen nicht kommerziell verwendet werden.
-- Eigene Spiele. Sie gehören nicht zum Mod, siehe [ROMS.md](ROMS.md).
-- Für das Mega-CD die BIOS-Dateien `bios_CD_E.bin`, `bios_CD_U.bin` und `bios_CD_J.bin`.
-
-## Ordner
-
-Alles liegt im Spielordner unter `crtconsole/` (bei `./gradlew runClient` ist das `run/crtconsole/`):
-
-| Ordner | Inhalt |
+| Key | Function |
 |---|---|
-| `cores/` | die libretro-Kerne |
-| `roms/<Konsole>/` | die Spiele je Konsole, auch in Unterordnern oder als Verknüpfung auf einen anderen Ordner |
-| `saves/<Konsole>/` | Batteriespeicher (`.srm`) und Schnellspeicherstände (`.state`) je Spiel |
-| `system/` | BIOS-Dateien |
-| `cache/` | entpackte Spiele für Kerne, die nur aus Dateien laden |
+| F10 | switch between the monitor in the world and the full window |
+| F12 | get up; the game on the PC pauses |
+| Shift+F10, Shift+F12 | the same for a PC inside the PC |
 
-## Bauen und starten
+- The second Minecraft is a process of its own without a window (800 × 600, 30 frames per second, up to 2 GB of Java
+  memory). It keeps its worlds and settings in `crtconsole/pc/`.
+- A PC inside the PC works too, up to two levels deep.
+- Only the game you are in runs. The others stand still, but still take about 1.5 GB of memory each.
+- Its sound comes from the block and fades out over 16 blocks.
+- If you close a world while the PC is on, it starts again with the same world the next time, and takes you back in if
+  you were in there.
+- If it does not start, the reason is in `crtconsole/pc/output.log`.
+- On Windows, Java usually does not reveal how Minecraft was started, so the PC will most likely not start there.
 
-```sh
-./gradlew build            # Mod-Jar nach build/libs/
-./gradlew runClient        # Minecraft mit dem Mod starten
-```
+## Rifts
 
-Im Spiel: Die Fernseher liegen im Kreativ-Inventar auf der eigenen Seite „Spielkonsolen“ (mit Fabric auf
-der zweiten Seite der Reiter) und lassen sich craften. Platzieren, rechts anklicken, Spiel auswählen, Enter.
+![A purple and a golden rift](docs/images/rifts.jpg)
 
-Rezept: oben drei Eisenbarren; Mitte Glasscheibe, Zutat der Konsole, Eisenbarren; unten drei Bretter.
-Die Zutaten stehen in `tools/make_resources.py`.
+A rift connects a Minecraft with the one on its PC. Step in and you come out at the same coordinates of the other game,
+with everything you carry. **Purple** rifts lead in, to the game on the PC. **Golden** ones lead out.
 
-## Tasten beim Spielen
+- Both games need an open singleplayer world. Otherwise the rift leads nowhere.
+- A lasting rift opens beside the PC. Others are rare: one opens by chance near you every 45 minutes on
+  average and closes after three minutes.
+- A **rift shard** opens a rift for three minutes where you use it: inward, or outward if you sneak.
+- You take over the figure in the other game. Its own things are put aside, and it gets them and its old place back when
+  you leave.
+- Health, hunger and experience do not travel, and the game mode is that of the other world.
+- If you die over there, you wake up at home where you entered the rift. Your things stay where you died.
+- Room is made at the other end if necessary, and lava is walled off with obsidian. Chests and bedrock are left alone.
 
-Die Tasten gelten nach ihrer Lage auf der Tastatur, nicht nach der Beschriftung. I J K L liegen wie die vier
-Knöpfe rechts auf einem Gamepad; welcher Knopf der Konsole das ist, blendet das Spiel beim Start ein.
+## World chest
 
-| Taste | Funktion |
+All world chests have the same contents: in every world of this game folder and in the Minecraft on the PC. The contents
+are in `crtconsole/world_chest.nbt`, so breaking a chest loses nothing. Only one Minecraft can have it open at a time, so
+nothing can be taken out twice.
+
+## Limits
+
+- Emulation runs on the client of the player who switches the console on. Other players on a server see the television,
+  but not the picture.
+- Only one console runs at a time, with one player, on keyboard and mouse.
+- The Nintendo 64 is rendered on the processor. Cores that need the graphics card do not work.
+
+## Development
+
+| Path | Contents |
 |---|---|
-| Pfeiltasten oder WASD | Steuerkreuz |
-| I, J, K, L | die vier Knöpfe (SNES: X, Y, B, A) |
-| Q, E (auch U, O) | Schultertasten L, R |
-| Enter, rechte Umschalttaste | Start, Select |
-| Tab | großes Bild ein/aus |
-| F5, F8 | Stand speichern, laden |
-| F9, F10 | Reset, ausschalten |
-| Esc | Gamepad weglegen; die Konsole läuft weiter |
+| `src/main` | blocks, items, world chest and rifts; also runs on a server |
+| `src/client/.../libretro` | the binding to libretro cores through Java's foreign function API, independent of Minecraft |
+| `src/client/.../client/emu` | what the mod knows about each console, a running console, the game library |
+| `src/client/.../client/pc` | the PC: starting the second Minecraft, the shared memory, the host's and the guest's side |
+| `src/client/.../client` | picture, sound, block canvas and screens |
+| `src/gametest` | tests that play in the real game |
+| `tools/make_resources.py` | generates textures, models, recipes and loot tables (needs Pillow) |
+| `tools/make_demo_rom.py` | writes a small Game Boy program for tests and pictures |
+| `docs` | the project page |
 
-Nintendo 64: WASD ist der Analogstick, die Pfeiltasten sind die C-Tasten, T F G H das Steuerkreuz, K ist A,
-J ist B, die Leertaste Z.
+A new console needs an entry in `ConsoleType` and `ConsoleSystem`, a texture and an ingredient in
+`tools/make_resources.py`, and names in the language files.
 
-Nintendo DS: Die Maus ist der Stift auf dem unteren Bildschirm, im großen Bild.
+### Tests
 
-## Test
+`./gradlew runClientGameTest` starts the real game and puts screenshots into
+`build/run/clientGameTest/screenshots/`. Environment variables choose what else is tested:
 
-`./gradlew runClientGameTest` startet das echte Spiel, stellt die Fernseher auf, schaltet die Konsolen ein
-und legt Screenshots unter `build/run/clientGameTest/screenshots/` ab. Kerne und Spiele kommen über zwei
-Umgebungsvariablen, ohne sie werden nur die Blöcke geprüft:
-
-```sh
-CRTCONSOLE_TEST_HOME=$PWD/run/crtconsole \
-CRTCONSOLE_TEST_GAMES="SNES=Super Mario World;NINTENDO_64=Super Mario 64" \
-./gradlew runClientGameTest
-```
-
-`CRTCONSOLE_TEST_CANVAS="Tetris (World);Super Mario Land (World)"` spielt zusätzlich diese Spiele auf der
-Block-Leinwand.
-
-`CRTCONSOLE_TEST_PC=1` testet stattdessen nur den PC: Er legt im zweiten Minecraft eine Welt an, läuft und
-sieht sich um. `CRTCONSOLE_TEST_PC=rift` prüft die Reise durch den Riss und zurück.
-
-## Aufbau
-
-- `src/main` – die Blöcke, ihre Items und die Inventarseite; läuft auch auf dem Server.
-- `src/client/.../libretro` – die Anbindung an einen libretro-Kern über Javas Foreign Function API,
-  ohne Abhängigkeit zu Minecraft.
-- `src/client/.../client/emu` – was der Mod über jede Konsole weiß, eine eingeschaltete Konsole (eigener
-  Thread, Takt, Speicherstände) und die Spielebibliothek.
-- `src/client/.../client` – Bild als Textur, Ton über OpenAL, Zeichnen auf dem Block, die Bildschirme.
-- `src/client/.../client/pc` – der PC: Start des zweiten Minecrafts, der gemeinsame Speicher für Bild und
-  Eingaben (`PcLink`), die Seite des Spielers (`PcManager`, `PcScreen`) und die des zweiten Spiels (`PcGuest`).
-- `tools/make_resources.py` – erzeugt Texturen, Modelle, Rezepte und Beutetabellen je Konsole.
-
-Eine weitere Konsole braucht einen Eintrag in `ConsoleType` und `ConsoleSystem`, eine Textur und Zutat in
-`tools/make_resources.py` und die Namen in den Sprachdateien.
-
-## Grenzen
-
-- Die Emulation läuft nur beim Spieler, der die Konsole einschaltet. Andere Spieler auf einem Server
-  sehen den Fernseher, aber nicht das Bild.
-- Es läuft höchstens eine Konsole gleichzeitig, weil ein libretro-Kern nur ein Spiel je Prozess kann.
-- Nur Tastatur und Maus, nur das erste Gamepad der Konsole.
-- Das Nintendo 64 wird auf dem Prozessor gerendert, weil der Mod einem Kern keinen Grafikkontext geben
-  kann. Das ist genau, aber rechenintensiv.
-- Kerne, die zwingend die Grafikkarte brauchen, laufen nicht.
+| Variable | Effect |
+|---|---|
+| `CRTCONSOLE_TEST_HOME` | a `crtconsole` folder with `cores`, `roms` and `system` to use |
+| `CRTCONSOLE_TEST_GAMES` | games to play on the televisions, as `SNES=title;NINTENDO_64=title` |
+| `CRTCONSOLE_TEST_CANVAS` | Game Boy games to play on the canvas, separated by `;` |
+| `CRTCONSOLE_TEST_PC` | tests only the PC: `1` for the basics, `nested`, `rift` or `resume` for more |
+| `CRTCONSOLE_SHOWCASE` | takes the pictures for the project page into this folder |

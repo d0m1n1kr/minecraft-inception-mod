@@ -37,7 +37,7 @@ public class ConsoleClientTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("CRTCONSOLE_TEST_PC") != null) {
+		if (System.getenv("CRTCONSOLE_TEST_PC") != null || System.getenv("CRTCONSOLE_SHOWCASE") != null) {
 			return; // Only the PC, see PcClientTest.
 		}
 		Map<ConsoleType, String> games = provideGames();

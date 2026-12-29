@@ -10,7 +10,8 @@
 			"dev.crtconsole.test.CanvasClientTest",
 			"dev.crtconsole.test.PcClientTest",
 			"dev.crtconsole.test.WorldChestTest",
-			"dev.crtconsole.test.RiftPlacesTest"
+			"dev.crtconsole.test.RiftPlacesTest",
+			"dev.crtconsole.test.Showcase"
 		]
 	},
 	"depends": {

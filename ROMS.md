@@ -1,97 +1,97 @@
-# Eigene Spiele einrichten
+# Set up your own games
 
-Der Mod enthält keine Spiele, keine Emulator-Kerne und keine BIOS-Dateien. Mit eigenen ROMs richtest du ihn in
-drei Schritten ein. Verwende nur Spiele, die du auch benutzen darfst, zum Beispiel Kopien deiner eigenen Module.
+The mod contains no games, no emulator cores and no BIOS files. To use your own ROMs, follow these three steps. Only use
+games you are allowed to, for example copies of your own cartridges.
 
-Für die Block-Leinwand brauchst du dasselbe wie für den Game Boy. PC, Risse und Weltenkiste funktionieren ohne
-ROMs.
+The block canvas needs the same as the Game Boy. PC, rifts and world chest work without any of this.
 
-## 1. Den Ordner finden
+## 1. Find the folder
 
-Alles kommt in den Ordner `crtconsole` in deinem Minecraft-Spielordner. Fehlt er, leg ihn an.
+Everything goes into the folder `crtconsole` in your Minecraft game folder. Create it if it does not exist.
 
-| So startest du Minecraft | Ordner |
+| How you start Minecraft | Folder |
 |---|---|
 | Launcher, Windows | `%APPDATA%\.minecraft\crtconsole` |
 | Launcher, macOS | `~/Library/Application Support/minecraft/crtconsole` |
 | Launcher, Linux | `~/.minecraft/crtconsole` |
-| aus dem Quellcode (`./gradlew runClient`) | `run/crtconsole` im Projektordner |
+| From the source (`./gradlew runClient`) | `run/crtconsole` in the project folder |
 
-Hast du im Launcher für das Profil einen anderen Spielordner eingestellt, gilt der.
+If your launcher profile uses a different game folder, that one counts.
 
-## 2. Die Spiele hineinlegen
+## 2. Put your games in
 
-Jede Konsole hat ihren eigenen Ordner unter `crtconsole/roms`:
+Each console has its own folder in `crtconsole/roms`:
 
 ```
 crtconsole/
 ├── roms/
-│   ├── snes/      Super Nintendo          .sfc .smc .swc .fig   (auch .zip .7z)
-│   ├── nes/       NES                     .nes .unf             (auch .zip .7z)
-│   ├── gb/        Game Boy und Color      .gb .gbc              (auch .zip .7z)
-│   ├── gba/       Game Boy Advance        .gba                  (auch .zip .7z)
-│   ├── n64/       Nintendo 64             .n64 .z64 .v64        (auch .zip .7z)
-│   ├── nds/       Nintendo DS             .nds                  (entpackt)
-│   ├── megacd/    Sega Mega-CD            .cue mit allen Spurdateien, oder .chd
-│   └── a7800/     Atari 7800              .a78                  (auch .zip .7z)
-├── cores/         die Emulator-Kerne, siehe Schritt 3
-└── system/        BIOS-Dateien, nur für das Mega-CD
+│   ├── snes/      Super Nintendo          .sfc .smc .swc .fig   (also .zip .7z)
+│   ├── nes/       NES                     .nes .unf .unif       (also .zip .7z)
+│   ├── gb/        Game Boy and Color      .gb .gbc              (also .zip .7z)
+│   ├── gba/       Game Boy Advance        .gba                  (also .zip .7z)
+│   ├── n64/       Nintendo 64             .n64 .z64 .v64        (also .zip .7z)
+│   ├── nds/       Nintendo DS             .nds                  (unpacked)
+│   ├── megacd/    Sega Mega-CD            .cue with all its track files, or .chd
+│   └── a7800/     Atari 7800              .a78                  (also .zip .7z)
+├── cores/         the emulator cores, see step 3
+└── system/        BIOS files, only for the Mega-CD
 ```
 
-- Unterordner sind erlaubt, ebenso Verknüpfungen (Symlinks) auf eine vorhandene Sammlung.
-- Den Ordner einer Konsole legt der Mod auch selbst an, sobald du ihren Fernseher das erste Mal anklickst.
-- Neue Spiele erscheinen beim nächsten Anklicken des Fernsehers, ohne Neustart.
+- Subfolders are fine, and so are symbolic links to a collection you already have.
+- The mod creates a console's folder itself the first time you click on its television.
+- New games show up the next time you click on the television. No restart needed.
 
-## 3. Die Emulator-Kerne herunterladen
+## 3. Download the emulator cores
 
-Jede Konsole braucht einen Kern vom [libretro-Buildbot](https://buildbot.libretro.com/nightly/). Du brauchst nur
-die für deine Konsolen.
+Each console needs a core from the [libretro buildbot](https://buildbot.libretro.com/nightly/). You only need those for
+your consoles.
 
-| System | Download-Ordner | Endung |
+| System | Download folder | Ending |
 |---|---|---|
 | Windows | [windows/x86_64/latest](https://buildbot.libretro.com/nightly/windows/x86_64/latest/) | `.dll` |
-| macOS, Apple Silicon | [apple/osx/arm64/latest](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/) | `.dylib` |
+| macOS, Apple silicon | [apple/osx/arm64/latest](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/) | `.dylib` |
 | macOS, Intel | [apple/osx/x86_64/latest](https://buildbot.libretro.com/nightly/apple/osx/x86_64/latest/) | `.dylib` |
 | Linux | [linux/x86_64/latest](https://buildbot.libretro.com/nightly/linux/x86_64/latest/) | `.so` |
 
-| Konsole | Datei |
+| Console | File |
 |---|---|
 | Super Nintendo | `snes9x_libretro` |
 | NES | `fceumm_libretro` |
-| Game Boy, Block-Leinwand | `gambatte_libretro` |
+| Game Boy, block canvas | `gambatte_libretro` |
 | Game Boy Advance | `mgba_libretro` |
 | Nintendo 64 | `mupen64plus_next_libretro` |
 | Nintendo DS | `desmume_libretro` |
 | Mega-CD | `genesis_plus_gx_libretro` |
 | Atari 7800 | `prosystem_libretro` |
 
-Entpacke die heruntergeladene Zip-Datei und leg die Datei darin nach `crtconsole/cores`, ohne sie umzubenennen, zum
-Beispiel `crtconsole/cores/snes9x_libretro.dll`.
+Unpack the zip file and put the file inside it into `crtconsole/cores` without renaming it, for example
+`crtconsole/cores/snes9x_libretro.dll`. The cores have licenses of their own; some, such as snes9x, do not allow
+commercial use.
 
-**macOS** blockiert Kerne, die mit dem Browser geladen wurden. Das hebst du im Terminal auf:
+**macOS** blocks cores that were downloaded with a browser. Unblock them in the Terminal:
 
 ```sh
 xattr -d com.apple.quarantine ~/Library/"Application Support"/minecraft/crtconsole/cores/*.dylib
 ```
 
-**Mega-CD:** Zusätzlich gehören die BIOS-Dateien `bios_CD_E.bin` (Europa), `bios_CD_U.bin` (USA) und
-`bios_CD_J.bin` (Japan) nach `crtconsole/system`. Du brauchst die für die Region deiner Spiele.
+**Mega-CD:** the BIOS files `bios_CD_E.bin` (Europe), `bios_CD_U.bin` (USA) and `bios_CD_J.bin` (Japan) go into
+`crtconsole/system`. You need the one for the region of your games.
 
-## Spielen
+## Play
 
-Stell den Fernseher der Konsole auf, klick ihn rechts an, tipp einen Teil des Namens und drück Enter. Die Tasten
-werden beim Start eingeblendet und stehen in der [README](README.md#tasten-beim-spielen).
+Put down the television of your console, right-click it, type part of the name and press Enter. The keys are shown at the
+start and listed in the [README](README.md#controls).
 
-Deine Spielstände liegen in `crtconsole/saves`. Sichere diesen Ordner, wenn du umziehst.
+Your saves are in `crtconsole/saves`. Keep a copy of that folder when you move to another computer.
 
-## Wenn etwas nicht klappt
+## If something does not work
 
-| Meldung oder Problem | Lösung |
+| Message or problem | Solution |
 |---|---|
-| „No … games yet“ | Die Spiele liegen im falschen Ordner. Die Meldung nennt den richtigen. |
-| „The … core is missing“ | Der Kern fehlt in `cores` oder heißt anders. Die Meldung nennt den erwarteten Namen. |
-| „Could not load libretro core“ | Der Kern passt nicht zu deinem System, oder macOS blockiert ihn (siehe oben). |
-| „contains no … game“ | Im Archiv ist keine Datei mit einer passenden Endung. |
-| „does not accept“ | Der Kern kennt dieses Spiel nicht, oder die Datei ist beschädigt. |
+| "No … games yet" | The games are in the wrong folder. The message names the right one. |
+| "The … core is missing" | The core is not in `cores` or has another name. The message names the expected one. |
+| "Could not load libretro core" | The core does not fit your system, or macOS blocks it (see above). |
+| "contains no … game" | No file in the archive has a matching ending. |
+| "does not accept" | The core does not know this game, or the file is damaged. |
 
-Getestet ist der Mod bisher nur auf einem Mac mit Apple Silicon.
+So far the mod is tested only on a Mac with Apple silicon.
