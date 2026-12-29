@@ -54,7 +54,7 @@ nav .name { flex: 1 0 100%; font-family: var(--mono); }
 section { padding: clamp(3.5rem, 9vw, 6.5rem) 0; }
 section > .wrap > p { margin-top: 1rem; color: var(--dim); }
 .shot { margin: 2rem 0 0; }
-.shot img { width: 100%; border-radius: 6px; }
+.shot img, video { display: block; width: 100%; height: auto; border-radius: 6px; background: #000; }
 figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
 .consoles { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.25rem; }
 .consoles img { width: 100%; image-rendering: pixelated; border-radius: 3px; }
@@ -132,6 +132,10 @@ footer p + p { margin-top: .6rem; }
       <li><img src="images/console_megacd.png" alt=""><span>Sega Mega-CD</span></li>
       <li><img src="images/console_a7800.png" alt=""><span>Atari 7800</span></li>
     </ul>
+    <figure class="shot">
+      <video src="images/console.mp4" poster="images/console_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player clicks on the Game Boy television, types the name of a game and starts it. A ball hops through the picture."></video>
+      <figcaption>Click, type a few letters, play.</figcaption>
+    </figure>
     <p>Battery saves are kept for every game, and you can save and load at any moment with <kbd>F5</kbd> and <kbd>F8</kbd>. Games are not included: <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">here is where yours go</a>.</p>
   </div>
 </section>
@@ -157,7 +161,7 @@ footer p + p { margin-top: .6rem; }
         <dt><kbd>F12</kbd></dt><dd>Get up. The game on the PC pauses until you return</dd>
       </dl>
     </div>
-    <img src="images/pc.jpg" loading="lazy" width="1020" height="570" alt="A beige PC on a dark wooden desk. Its monitor shows the Minecraft title screen.">
+    <video src="images/pc.mp4" poster="images/pc_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player starts the PC, creates a world in the Minecraft on it and walks under cherry trees."></video>
   </div>
 </section>
 
@@ -166,7 +170,7 @@ footer p + p { margin-top: .6rem; }
     <h2>Walk through a rift into the other game</h2>
     <p>One rift stands beside the PC while a world is open on it, and now and then another tears open near you. Step in and you come out at the same coordinates of the other Minecraft, with everything you carry. The world you left stands still.</p>
     <figure class="shot">
-      <img src="images/rifts.jpg" loading="lazy" width="1600" height="698" alt="Two glowing tears above the grass at dusk, a purple one on the left and a golden one on the right.">
+      <video src="images/rift.mp4" poster="images/rift_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player walks through a purple rift in a room, comes out under cherry trees in the other game and returns through a golden rift."></video>
     </figure>
     <div class="ways">
       <div class="in"><h3>Purple leads in</h3><p>To the Minecraft on the PC. You take over the figure there. Its own things are put aside until you leave.</p></div>
@@ -187,6 +191,12 @@ footer p + p { margin-top: .6rem; }
       <h3>World chest</h3>
       <p>The same contents in every world, and in the Minecraft on the PC. Put something in here, take it out there.</p>
     </div>
+  </div>
+  <div class="wrap">
+    <figure class="shot">
+      <video src="images/chest.mp4" poster="images/chest_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player puts diamonds, golden apples and a sword into a world chest, then takes them out of the chest in the other game."></video>
+      <figcaption>In on one side, out on the other: the second chest is in the Minecraft on the PC.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -219,5 +229,20 @@ footer p + p { margin-top: .6rem; }
     <p>The mod contains no games, emulator cores or BIOS files. The game in the pictures is a small program made for this page. Not an official Minecraft product, and not approved by or associated with Mojang, Microsoft, Nintendo, Sega or Atari.</p>
   </div>
 </footer>
+<script>
+// Films play while they can be seen. Who prefers less motion, or clicks, decides themselves.
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seen = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+  if (isIntersecting && !target.dataset.stopped) target.play().catch(() => { target.controls = true; });
+  else target.pause();
+}), {threshold: 0.35});
+document.querySelectorAll("video").forEach(video => {
+  if (still) { video.controls = true; return; }
+  video.addEventListener("click", () => {
+    if (video.paused) { delete video.dataset.stopped; video.play(); } else { video.dataset.stopped = "1"; video.pause(); }
+  });
+  seen.observe(video);
+});
+</script>
 </body>
 </html>

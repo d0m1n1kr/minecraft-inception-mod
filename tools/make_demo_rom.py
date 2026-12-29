@@ -1,6 +1,7 @@
-"""Writes a tiny Game Boy program of our own that shows one picture. For tests and screenshots
+"""Writes a tiny Game Boy program of our own: a picture with a ball that hops through it. For tests and screenshots
 without anyone else's games:  python3 tools/make_demo_rom.py build/demo.gb
 """
+import math
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -76,6 +77,15 @@ def program(img):
                 tiles[data] = len(numbers)
                 numbers.append(data)
             screen[ty * 32 + tx] = tiles[data]
+    ball = Image.new("L", (8, 8), 0)
+    ImageDraw.Draw(ball).ellipse((0, 0, 7, 7), fill=1, outline=3)
+    ball.putpixel((2, 5), 2)
+    data = bytearray()
+    for y in range(8):
+        shades = [ball.getpixel((x, y)) for x in range(8)]
+        data += bytes((sum((s & 1) << (7 - x) for x, s in enumerate(shades)), sum((s >> 1) << (7 - x) for x, s in enumerate(shades))))
+    ball_tile = len(numbers)
+    numbers.append(bytes(data))
     if len(numbers) > 256:
         raise SystemExit(f"The picture has {len(numbers)} different tiles, 256 fit")
     pixels = b"".join(numbers)
@@ -86,13 +96,23 @@ def program(img):
 
     code = (bytes((0xF3, 0xF0, 0x44, 0xFE, 0x90, 0x20, 0xFA, 0xAF, 0xE0, 0x40, 0xE0, 0x42, 0xE0, 0x43))  # wait for the screen's pause, screen off
             + copy(0x1000, 0x8000, len(pixels)) + copy(0x2000, 0x9800, len(screen))
-            + bytes((0x3E, 0xE4, 0xE0, 0x47, 0x3E, 0x91, 0xE0, 0x40, 0x18, 0xFE)))                          # shades, screen on, stay
+            + bytes((0xAF, 0xE0, 0x80, 0x21, 0x00, 0xFE, 0x06, 0xA0, 0x22, 0x05, 0x20, 0xFC))               # no moving things yet
+            + bytes((0x3E, ball_tile, 0xEA, 0x02, 0xFE))
+            + bytes((0x3E, 0xE4, 0xE0, 0x47, 0xE0, 0x48, 0x3E, 0x93, 0xE0, 0x40)))                          # shades, screen on
+    loop = bytes((0xF0, 0x44, 0xFE, 0x90, 0x20, 0xFA,                                                       # once a frame:
+                  0xF0, 0x80, 0x3C, 0xE0, 0x80, 0xEA, 0x01, 0xFE,                                           # one pixel to the right
+                  0xE6, 0x3F, 0x5F, 0x16, 0x30, 0x1A, 0xEA, 0x00, 0xFE,                                     # height from the table
+                  0xF0, 0x44, 0xFE, 0x90, 0x28, 0xFA))
+    code += loop + bytes((0x18, 256 - len(loop) - 2))
     rom = bytearray(0x8000)
     rom[0x100:0x104] = bytes((0x00, 0xC3, 0x50, 0x01))
     rom[0x134:0x13C] = b"CRT DEMO"
     rom[0x150:0x150 + len(code)] = code
     rom[0x1000:0x1000 + len(pixels)] = pixels
     rom[0x2000:0x2000 + len(screen)] = screen
+    for step in range(64):
+        # A hop of 40 pixels from the ground, whose line is at 120; the hardware counts from 16 above the screen.
+        rom[0x3000 + step] = 120 - 8 + 16 - round(40 * math.sin(math.pi * step / 64))
     check = 0
     for value in rom[0x134:0x14D]:
         check = (check - value - 1) & 255

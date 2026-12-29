@@ -42,6 +42,8 @@ orange dye for the Atari 7800, light gray concrete for the canvas and a crafting
 
 ![Televisions with different consoles](docs/images/televisions.jpg)
 
+![Starting a game on a television](docs/images/console.gif)
+
 Right-click a television, type part of a game's name and press Enter. The console stays on when you put the controller
 down. It pauses when you are more than 32 blocks away and goes off when its block is broken.
 
@@ -91,7 +93,7 @@ empty, so the sky is the background. Game Boy Color games are reduced to four sh
 
 ## PC
 
-![A PC that runs Minecraft](docs/images/pc.jpg)
+![Starting Minecraft on the PC](docs/images/pc.gif)
 
 Right-click the PC to start it. Keyboard and mouse then go to the second Minecraft.
 
@@ -113,7 +115,7 @@ Right-click the PC to start it. Keyboard and mouse then go to the second Minecra
 
 ## Rifts
 
-![A purple and a golden rift](docs/images/rifts.jpg)
+![Through a purple rift into the other game, and back through a golden one](docs/images/rift.gif)
 
 A rift connects a Minecraft with the one on its PC. Step in and you come out at the same coordinates of the other game,
 with everything you carry. **Purple** rifts lead in, to the game on the PC. **Golden** ones lead out.
@@ -132,6 +134,8 @@ with everything you carry. **Purple** rifts lead in, to the game on the PC. **Go
 - Room is made at the other end if necessary, and lava is walled off with obsidian. Chests and bedrock are left alone.
 
 ## World chest
+
+![Things go into the chest in one game and come out in the other](docs/images/chest.gif)
 
 All world chests have the same contents: in every world of this game folder and in the Minecraft on the PC. The contents
 are in `crtconsole/world_chest.nbt`, so breaking a chest loses nothing. Only one Minecraft can have it open at a time, so
@@ -186,7 +190,7 @@ is tested:
 | `CRTCONSOLE_TEST_GAMES` | games to play on the televisions, as `SNES=title;NINTENDO_64=title` |
 | `CRTCONSOLE_TEST_CANVAS` | Game Boy games to play on the canvas, separated by `;` |
 | `CRTCONSOLE_TEST_PC` | tests only the PC: `1` for the basics, `nested`, `rift`, `resume` or `windows` for more |
-| `CRTCONSOLE_SHOWCASE` | takes the pictures for the project page into this folder |
+| `CRTCONSOLE_SHOWCASE` | takes the pictures for the project page into this folder; with `CRTCONSOLE_FILM=1` the scenes that `tools/make_films.sh` turns into GIFs and videos |
 
 ## License
 
