@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crtconsole:block/crt_tv_n64"
+    },
+    "facing=east": {
+      "model": "crtconsole:block/crt_tv_n64",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crtconsole:block/crt_tv_n64",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crtconsole:block/crt_tv_n64",
+      "y": 270
+    }
+  }
+}

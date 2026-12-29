@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"package": "dev.crtconsole.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MinecraftMixin",
+		"pc.FramerateLimitTrackerMixin",
+		"pc.GameRendererMixin",
+		"pc.GuestFrameMixin",
+		"pc.InputConstantsMixin",
+		"pc.KeyboardHandlerMixin",
+		"pc.LibraryMixin",
+		"pc.MouseHandlerMixin",
+		"pc.SDLEventHandlerMixin",
+		"pc.SoundEngineMixin",
+		"pc.TextInputManagerAccessor",
+		"pc.WindowMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

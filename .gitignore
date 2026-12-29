@@ -1,0 +1,66 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# local ROM collection (a link); games never belong in the repository
+
+/ROMs
+
+# nothing of this may ever be committed: cores, BIOS files, games, saves
+
+*.dylib
+*.dll
+*.so
+*.srm
+*.state
+*.sfc
+*.smc
+*.nes
+*.gb
+*.gbc
+*.gba
+*.n64
+*.z64
+*.v64
+*.nds
+*.a78
+*.chd
+*.7z
+*.zip

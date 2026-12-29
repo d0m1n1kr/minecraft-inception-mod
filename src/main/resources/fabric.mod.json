@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "crtconsole",
+	"version": "${version}",
+	"name": "CRT Console",
+	"description": "An old CRT television with a game console. Runs real console games through libretro cores.",
+	"authors": [],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.crtconsole.CrtConsole"
+		],
+		"client": [
+			"dev.crtconsole.client.CrtConsoleClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "crtconsole.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crtconsole:block/rift_inward_lower"
+  }
+}

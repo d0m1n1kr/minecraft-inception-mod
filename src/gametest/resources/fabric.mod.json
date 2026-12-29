@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "crtconsole-test",
+	"version": "1.0.0",
+	"name": "CRT Console tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.crtconsole.test.ConsoleClientTest",
+			"dev.crtconsole.test.CanvasClientTest",
+			"dev.crtconsole.test.PcClientTest",
+			"dev.crtconsole.test.WorldChestTest",
+			"dev.crtconsole.test.RiftPlacesTest"
+		]
+	},
+	"depends": {
+		"crtconsole": "*"
+	}
+}

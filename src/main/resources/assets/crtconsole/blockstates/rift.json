@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "half=upper,outward=false": {
+      "model": "crtconsole:block/rift_inward_upper"
+    },
+    "half=upper,outward=true": {
+      "model": "crtconsole:block/rift_outward_upper"
+    },
+    "half=lower,outward=false": {
+      "model": "crtconsole:block/rift_inward_lower"
+    },
+    "half=lower,outward=true": {
+      "model": "crtconsole:block/rift_outward_lower"
+    }
+  }
+}

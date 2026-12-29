@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "X": "minecraft:lime_dye",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "III",
+    "GXI",
+    "PPP"
+  ],
+  "result": {
+    "id": "crtconsole:crt_tv_gb"
+  }
+}

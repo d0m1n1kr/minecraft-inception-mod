@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "crtconsole:block/rift_outward_lower"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=z,shade=1": {
+      "model": "crtconsole:block/canvas_pixel_1"
+    },
+    "axis=x,shade=1": {
+      "model": "crtconsole:block/canvas_pixel_1",
+      "y": 90
+    },
+    "axis=z,shade=2": {
+      "model": "crtconsole:block/canvas_pixel_2"
+    },
+    "axis=x,shade=2": {
+      "model": "crtconsole:block/canvas_pixel_2",
+      "y": 90
+    },
+    "axis=z,shade=3": {
+      "model": "crtconsole:block/canvas_pixel_3"
+    },
+    "axis=x,shade=3": {
+      "model": "crtconsole:block/canvas_pixel_3",
+      "y": 90
+    }
+  }
+}

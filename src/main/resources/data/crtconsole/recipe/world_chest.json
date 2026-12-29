@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "O": "minecraft:obsidian",
+    "E": "minecraft:ender_pearl",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "OEO",
+    "ECE",
+    "OEO"
+  ],
+  "result": {
+    "id": "crtconsole:world_chest"
+  }
+}

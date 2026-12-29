@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crtconsole:block/world_chest"
+    },
+    "facing=east": {
+      "model": "crtconsole:block/world_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crtconsole:block/world_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crtconsole:block/world_chest",
+      "y": 270
+    }
+  }
+}

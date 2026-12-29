@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crtconsole:block/pc"
+    },
+    "facing=east": {
+      "model": "crtconsole:block/pc",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crtconsole:block/pc",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crtconsole:block/pc",
+      "y": 270
+    }
+  }
+}

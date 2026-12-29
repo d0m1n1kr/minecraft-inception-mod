@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "crtconsole:crt_tv_snes",
+    "crtconsole:crt_tv_nes",
+    "crtconsole:crt_tv_gb",
+    "crtconsole:crt_tv_gba",
+    "crtconsole:crt_tv_n64",
+    "crtconsole:crt_tv_nds",
+    "crtconsole:crt_tv_megacd",
+    "crtconsole:crt_tv_a7800",
+    "crtconsole:block_canvas",
+    "crtconsole:pc",
+    "crtconsole:world_chest"
+  ]
+}

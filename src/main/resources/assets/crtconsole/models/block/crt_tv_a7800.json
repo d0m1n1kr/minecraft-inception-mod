@@ -1,0 +1,6 @@
+{
+  "parent": "crtconsole:block/crt_tv",
+  "textures": {
+    "console": "crtconsole:block/console_a7800"
+  }
+}
