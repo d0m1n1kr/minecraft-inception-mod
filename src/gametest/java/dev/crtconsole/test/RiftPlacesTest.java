@@ -34,7 +34,7 @@ public class RiftPlacesTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getenv("CRTCONSOLE_TEST_PC") != null) {
+		if (System.getenv("CRTCONSOLE_TEST_PC") != null || System.getenv("CRTCONSOLE_SHOWCASE") != null) {
 			return;
 		}
 		context.runOnClient(minecraft -> minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0));
@@ -156,7 +156,9 @@ public class RiftPlacesTest implements FabricClientGameTest {
 				player.getInventory().clearContent();
 				player.getInventory().add(new ItemStack(Items.DIRT, 5));
 				Files.copy(copy, file, StandardCopyOption.REPLACE_EXISTING);
+				server.overworld().setBlockAndUpdate(new BlockPos(0, 101, 10), Blocks.AIR.defaultBlockState());
 				RiftTravel.arrive(player, false); // Now a visitor in a figure that owns dirt ...
+				check(isRift(server.overworld(), 0), "A rift should have opened for the arrival");
 				check(player.getInventory().countItem(Items.DIAMOND) == 2 && player.getInventory().countItem(Items.DIRT) == 0, "The figure's dirt should be put aside");
 				Files.move(copy, file, StandardCopyOption.REPLACE_EXISTING);
 				RiftTravel.arrive(player, false); // ... and once more, without having left.
@@ -168,12 +170,15 @@ public class RiftPlacesTest implements FabricClientGameTest {
 		travels = true;
 		world.getServer().runCommand("tp @a 0.5 100 5.5");
 		context.waitTicks(20);
-		world.getServer().runCommand("tp @a 0.5 100 10.5");
+		// Back through another rift: the one made for the arrival must not stay behind.
+		world.getServer().runOnServer(server -> RiftTravel.prepare(server.overworld(), new BlockPos(3, 100, 10), false));
+		world.getServer().runCommand("tp @a 3.5 100 10.5");
 		context.waitTicks(10);
 		travels = false;
 		world.getServer().runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			check(player.getInventory().countItem(Items.DIAMOND) == 0 && player.getInventory().countItem(Items.DIRT) == 5, "The figure should have its dirt again");
+			check(!isRift(server.overworld(), 0), "The rift made for the arrival should be gone");
 			try {
 				Files.deleteIfExists(file);
 			} catch (IOException e) {
@@ -239,6 +244,10 @@ public class RiftPlacesTest implements FabricClientGameTest {
 				throw new AssertionError(e);
 			}
 		});
+	}
+
+	private static boolean isRift(ServerLevel level, int x) {
+		return level.getBlockState(new BlockPos(x, 100, 10)).is(CrtConsole.RIFT);
 	}
 
 	private static void stepInto(ClientGameTestContext context, TestSingleplayerContext world, String rift) {

@@ -12,8 +12,9 @@ import org.jspecify.annotations.Nullable;
 
 /** Opens rifts by chance near the player while the other Minecraft has a world open, and one beside the PC. */
 public final class RiftSpawner {
-	/** One rift in this time on average. */
-	private static final int AVERAGE_TICKS = 5 * 60 * 20;
+	/** One rift in this time on average, and none within this distance of another. */
+	private static final int AVERAGE_TICKS = 45 * 60 * 20;
+	private static final int APART = 32;
 	private static final int NEAREST = 8, FARTHEST = 24, HEIGHT_SEARCH = 10, TRIES = 20;
 
 	private RiftSpawner() {
@@ -26,11 +27,20 @@ public final class RiftSpawner {
 			return;
 		}
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (gate.isTraveller(player.getUUID())) {
+			if (gate.isTraveller(player.getUUID()) && !isRiftNear(player.level(), player.blockPosition())) {
 				boolean both = gate.isOpen(false) && gate.isOpen(true);
 				openNear(player, both ? player.getRandom().nextBoolean() : gate.isOpen(true));
 			}
 		}
+	}
+
+	private static boolean isRiftNear(ServerLevel level, BlockPos center) {
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-APART, -HEIGHT_SEARCH, -APART), center.offset(APART, HEIGHT_SEARCH, APART))) {
+			if (level.isLoaded(pos) && level.getBlockState(pos).is(CrtConsole.RIFT)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Opens a fading rift some steps away from a player. Returns its place, or null if none was found. */

@@ -57,7 +57,7 @@ public final class RiftTravel {
 	/**
 	 * Kept with the player: "Away" if its owner has left it through a rift; "Home", the place, and
 	 * "Aside", the things, of a figure that a traveller has taken over, and "FromOutside", where that
-	 * one came from; "Unknown", things this world
+	 * one came from, and "Echo", the rift made for their arrival; "Unknown", things this world
 	 * does not know; "Departed", the number of the last departure.
 	 */
 	private static final AttachmentType<CompoundTag> STATE = AttachmentRegistry.<CompoundTag>builder()
@@ -191,13 +191,16 @@ public final class RiftTravel {
 			state.remove("Aside");
 			state.remove("Home");
 			state.remove("FromOutside");
+			// Whichever way the traveller leaves, the rift made for them has done its work.
+			state.getCompound("Echo").ifPresent(echo -> closeEcho(level(server, echo), blockPos(echo)));
+			state.remove("Echo");
 			unpack(server, player, aside, state);
 		} else {
 			state.putBoolean("Away", true);
 		}
 		player.setAttached(STATE, state);
-		if (pos != null && player.level().getBlockState(pos).is(CrtConsole.RIFT) && player.level().getBlockState(pos).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
-			RiftBlock.close(player.level(), pos);
+		if (pos != null) {
+			closeEcho(player.level(), pos);
 		}
 		if (home.isPresent()) {
 			CompoundTag place = home.get();
@@ -248,23 +251,35 @@ public final class RiftTravel {
 			state.put("Aside", aside);
 		}
 		state.remove("Departed");
-		if (state.getBooleanOr("Away", false)) {
+		boolean ownBody = state.getBooleanOr("Away", false);
+		if (ownBody) {
 			state.remove("Away"); // The traveller is back in their own body.
 		} else if (!stillHere) {
 			state.put("Home", place(player, player.getX(), player.getY(), player.getZ()));
 			state.putBoolean("FromOutside", fromOutside);
 		}
 		unpack(server, player, transit.getListOrEmpty("Items"), state);
+		Optional<CompoundTag> place = transit.getCompound("Place");
+		BlockPos exit = null;
+		if (place.isPresent()) {
+			ServerLevel level = level(server, place.get());
+			BlockPos wish = blockPos(place.get());
+			exit = prepare(level, wish, fromOutside);
+			if (!ownBody && !stillHere && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
+				CompoundTag echo = place.get().copy();
+				echo.putDouble("Y", exit.getY());
+				state.put("Echo", echo);
+			} else if (ownBody && level.getBlockState(exit).getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
+				RiftBlock.open(level, exit, RiftBlock.Kind.FADING, fromOutside); // Home again: nobody needs it for the way back.
+			}
+		}
 		player.getInventory().setSelectedSlot(Math.clamp(transit.getIntOr("Selected", 0), 0, 8));
 		player.setAttached(STATE, state);
 
 		lastInside.put(player.getUUID(), server.getTickCount());
-		Optional<CompoundTag> place = transit.getCompound("Place");
-		if (place.isPresent()) {
+		if (exit != null) {
 			CompoundTag at = place.get();
-			ServerLevel level = level(server, at);
-			BlockPos pos = prepare(level, BlockPos.containing(at.getDoubleOr("X", 0), at.getDoubleOr("Y", 64), at.getDoubleOr("Z", 0)), fromOutside);
-			player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), at.getFloatOr("Yaw", 0), at.getFloatOr("Pitch", 0), true);
+			player.teleportTo(level(server, at), exit.getX() + 0.5, exit.getY(), exit.getZ() + 0.5, Set.of(), at.getFloatOr("Yaw", 0), at.getFloatOr("Pitch", 0), true);
 			player.resetFallDistance();
 		} else {
 			player.sendOverlayMessage(Component.translatable("crtconsole.rift.woke_up"));
@@ -390,6 +405,17 @@ public final class RiftTravel {
 		place.putFloat("Yaw", player.getYRot());
 		place.putFloat("Pitch", player.getXRot());
 		return place;
+	}
+
+	private static BlockPos blockPos(CompoundTag place) {
+		return BlockPos.containing(place.getDoubleOr("X", 0), place.getDoubleOr("Y", 64), place.getDoubleOr("Z", 0));
+	}
+
+	private static void closeEcho(ServerLevel level, BlockPos pos) {
+		BlockState state = level.getBlockState(pos);
+		if (state.is(CrtConsole.RIFT) && state.getValue(RiftBlock.KIND) == RiftBlock.Kind.ECHO) {
+			RiftBlock.close(level, pos);
+		}
 	}
 
 	private static ServerLevel level(MinecraftServer server, CompoundTag place) {
