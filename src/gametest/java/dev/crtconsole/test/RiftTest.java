@@ -4,6 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.crtconsole.CrtConsole;
 import dev.crtconsole.client.pc.PcManager;
 import dev.crtconsole.rift.RiftSpawner;
+import java.lang.reflect.Field;
+import java.util.concurrent.atomic.AtomicBoolean;
 import dev.crtconsole.rift.RiftTravel;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -15,6 +17,9 @@ import net.minecraft.world.item.Items;
 
 /** Goes through the rift beside the PC into the second Minecraft and back, with worn and held things. Part of {@link PcClientTest}. */
 final class RiftTest {
+	/** Where the button to quit is in the menu, from the top. */
+	private static final double QUIT_BUTTON = 0.63;
+
 	private RiftTest() {
 	}
 
@@ -143,6 +148,29 @@ final class RiftTest {
 		CrtConsole.LOGGER.info("MEASURE outer game: {}% of a core, {} frames per second; inner pictures per second {}",
 			Math.round((system.getProcessCpuTime() - cpu) / 1e7 / seconds), context.<Integer, RuntimeException>computeOnClient(minecraft -> minecraft.getFps()),
 			Math.round((context.<Integer, RuntimeException>computeOnClient(_ -> PcManager.get().picturesShown()) - pictures) / seconds));
+	}
+
+	/** Quits from the second game's menu, which should end this one; the test only notes that. */
+	static void quitOverThere(ClientGameTestContext context) {
+		AtomicBoolean quit = new AtomicBoolean();
+		context.runOnClient(_ -> {
+			try {
+				Field field = PcManager.class.getDeclaredField("quit");
+				field.setAccessible(true);
+				field.set(PcManager.get(), (Runnable) () -> quit.set(true));
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+		context.waitTicks(20);
+		context.takeScreenshot("quit_menu");
+		// The lowest button of the menu, on the large picture.
+		int[] window = context.computeOnClient(minecraft -> new int[] {minecraft.getWindow().getScreenWidth(), minecraft.getWindow().getScreenHeight()});
+		context.getInput().setCursorPos(window[0] / 2.0, window[1] * QUIT_BUTTON);
+		context.waitTicks(3);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitFor(_ -> quit.get(), 400);
 	}
 
 	/** Opens the world again: without any doing the player should be back in the second game, and find the way home. */

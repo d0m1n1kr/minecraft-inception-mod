@@ -32,6 +32,9 @@ public class PcClientTest implements FabricClientGameTest {
 		if (System.getenv("CRTCONSOLE_TEST_PC") == null) {
 			return;
 		}
+		if (System.getenv("CRTCONSOLE_TEST_PC").equals("windows")) {
+			System.setProperty("crtconsole.pcRebuildArguments", "true");
+		}
 		context.runOnClient(minecraft -> minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0));
 		TestWorldSave left = play(context);
 		if (left != null) {
@@ -92,6 +95,7 @@ public class PcClientTest implements FabricClientGameTest {
 			}
 			if (System.getenv("CRTCONSOLE_TEST_PC").equals("resume")) {
 				RiftTest.goAndStay(context, world, PC);
+				RiftTest.quitOverThere(context);
 				return world.getWorldSave();
 			}
 			int[] before = picture(context);

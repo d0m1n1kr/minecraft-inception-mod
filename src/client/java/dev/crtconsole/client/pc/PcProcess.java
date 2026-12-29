@@ -2,11 +2,13 @@ package dev.crtconsole.client.pc;
 
 import dev.crtconsole.chest.WorldChest;
 import java.io.IOException;
+import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Starts the second Minecraft: this process's own command line again, with a game folder of its
@@ -14,6 +16,10 @@ import java.util.Map;
  */
 final class PcProcess {
 	private static final String MEMORY = "-Xmx2G";
+	private static final String KNOT = "net.fabricmc.loader.impl.launch.knot.KnotClient";
+	private static final String DEVELOPMENT_MAIN = "net.fabricmc.devlaunchinjector.Main";
+	/** A system property for tests: go the way Windows needs on other systems, too. */
+	private static final String REBUILD_PROPERTY = "crtconsole.pcRebuildArguments";
 	/** Start options that would send the guest straight into a world or server. */
 	private static final List<String> DROPPED = List.of("--quickPlaySingleplayer", "--quickPlayMultiplayer", "--quickPlayRealms");
 	/** What the guest's settings start with; the rest is copied from the player's own. The player may change them in the guest. */
@@ -28,9 +34,13 @@ final class PcProcess {
 	 */
 	static Process start(Path hostFolder, Path guestFolder, Path linkFile, String world) throws IOException {
 		ProcessHandle.Info self = ProcessHandle.current().info();
-		String java = self.command().orElseThrow(() -> new IOException("This system does not tell how Minecraft was started"));
-		String[] arguments = self.arguments().orElseThrow(() -> new IOException("This system does not tell how Minecraft was started"));
+		String java = self.command().orElseGet(() -> Path.of(System.getProperty("java.home"), "bin", "java").toString());
 		Files.createDirectories(guestFolder);
+		// Windows does not tell a program the arguments it was started with.
+		String[] arguments = self.arguments().filter(_ -> !Boolean.getBoolean(REBUILD_PROPERTY)).orElse(null);
+		if (arguments == null) {
+			arguments = rebuildArguments(guestFolder);
+		}
 		writeSettings(hostFolder.resolve("options.txt"), guestFolder.resolve("options.txt"));
 
 		ProcessBuilder builder = new ProcessBuilder(command(java, arguments, hostFolder, guestFolder, linkFile, world));
@@ -40,6 +50,26 @@ final class PcProcess {
 		// The guest writes its own logs/latest.log.
 		builder.redirectErrorStream(true).redirectOutput(guestFolder.resolve("output.log").toFile());
 		return builder.start();
+	}
+
+	/** Puts together what this Minecraft was started with from what Java and the mod loader know. */
+	private static String[] rebuildArguments(Path guestFolder) throws IOException {
+		List<String> arguments = new ArrayList<>(ManagementFactory.getRuntimeMXBean().getInputArguments());
+		if (System.getProperty("os.name").startsWith("Mac") && !arguments.contains("-XstartOnFirstThread")) {
+			arguments.add("-XstartOnFirstThread");
+		}
+		// The class path can be longer than a command line may be on Windows, so it goes into a file.
+		Path classPath = guestFolder.resolve("classpath.txt");
+		Files.writeString(classPath, "-classpath\n\"" + System.getProperty("java.class.path").replace("\\", "\\\\") + "\"\n");
+		arguments.add("@" + classPath);
+		String[] started = System.getProperty("sun.java.command", KNOT).split(" ");
+		if (started[0].equals(DEVELOPMENT_MAIN)) {
+			arguments.addAll(List.of(started)); // It adds the game's arguments itself.
+		} else {
+			arguments.add(KNOT);
+			arguments.addAll(List.of(FabricLoader.getInstance().getLaunchArguments(false)));
+		}
+		return arguments.toArray(String[]::new);
 	}
 
 	/** Never log the result: a launcher passes the player's access token as an argument. */

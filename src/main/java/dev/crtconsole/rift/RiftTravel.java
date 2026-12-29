@@ -301,6 +301,10 @@ public final class RiftTravel {
 
 	/** Gives a player's things back if they left through a rift and never arrived. */
 	public static void joined(ServerPlayer player) {
+		if (!player.isAlive() && state(player).contains("Home")) {
+			// A traveller who quit on the death screen. The other game needs a moment until it can take them.
+			deaths.put(player.getUUID(), new Death(player.level().getServer().getTickCount() + 5 * DEATH_TICKS, player.gameMode()));
+		}
 		String departed = state(player).getStringOr("Departed", "");
 		if (departed.isEmpty()) {
 			return;

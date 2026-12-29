@@ -6,6 +6,7 @@ import dev.crtconsole.CrtConsole;
 import dev.crtconsole.block.PcBlock;
 import dev.crtconsole.client.ScreenTexture;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -52,6 +53,9 @@ public final class PcManager {
 	private boolean riftOpened;
 	/** Whether the player is on the way back into the other game, which still starts. */
 	private boolean returning;
+	/** Whether this game ends because the traveller left the other one; how it ends is a field for the tests. */
+	private boolean quitting;
+	private Runnable quit = () -> Minecraft.getInstance().stop();
 	/** The folder of the world the PC stands in, and what was noted there last. */
 	private @Nullable Path worldFolder;
 	private @Nullable PcRecord noted;
@@ -96,7 +100,9 @@ public final class PcManager {
 		Path host = minecraft.gameDirectory.toPath().toAbsolutePath().normalize();
 		Path guest = host.resolve(CrtConsole.MOD_ID).resolve("pc");
 		Files.createDirectories(guest);
-		Path linkFile = guest.resolve("screen.link");
+		// A new name each time: Windows does not let go of a file while the last game still ends.
+		deleteOldLinks(guest);
+		Path linkFile = guest.resolve("screen-" + System.currentTimeMillis() + ".link");
 		link = PcLink.create(linkFile);
 		try {
 			process = PcProcess.start(host, guest, linkFile, world);
@@ -113,6 +119,18 @@ public final class PcManager {
 		speaker = new PcSpeaker(link);
 		speaker.start();
 		CrtConsole.LOGGER.info("PC started as process {}", process.pid());
+	}
+
+	private static void deleteOldLinks(Path folder) throws IOException {
+		try (DirectoryStream<Path> links = Files.newDirectoryStream(folder, "screen*.link")) {
+			for (Path link : links) {
+				try {
+					Files.deleteIfExists(link);
+				} catch (IOException e) {
+					CrtConsole.LOGGER.debug("{} is still in use", link);
+				}
+			}
+		}
 	}
 
 	/** Switches the PC off. The second Minecraft saves its world and ends by itself. If this world is opened again, both go on. */
@@ -145,6 +163,7 @@ public final class PcManager {
 		dimension = null;
 		travelling = false;
 		returning = false;
+		quitting = false;
 		worldFolder = null;
 		PcRifts.INSTANCE.update(false, false);
 		texture.close();
@@ -159,6 +178,10 @@ public final class PcManager {
 		if (!process.isAlive()) {
 			int code = process.exitValue();
 			boolean everShown = link.serial() > 0, wasTravelling = travelling;
+			if (code == 0 && wasTravelling) {
+				quitWithTraveller();
+				return;
+			}
 			if (code == 0) {
 				switchedOff();
 			}
@@ -178,7 +201,9 @@ public final class PcManager {
 		} else {
 			placeSpeaker();
 			tickRifts();
-			note();
+			if (!quitting) {
+				note();
+			}
 		}
 	}
 
@@ -299,6 +324,18 @@ public final class PcManager {
 			&& !(minecraft.level.getBlockState(pos).getBlock() instanceof PcBlock);
 	}
 
+	/**
+	 * The traveller has left the world over there: they are done playing, so this game ends as well.
+	 * What was noted stays, and the next time they go on in there.
+	 */
+	private void quitWithTraveller() {
+		if (!quitting) {
+			quitting = true;
+			CrtConsole.LOGGER.info("The traveller quits the game");
+			quit.run();
+		}
+	}
+
 	private void tickRifts() {
 		boolean guestHasWorld = link.guestHasWorld();
 		link.setHostHasWorld(PcRifts.hasWorld());
@@ -314,9 +351,8 @@ public final class PcManager {
 		} else if (returning) {
 			returning = !guestHasWorld;
 		} else if (travelling && !guestHasWorld) {
-			// The world over there was closed. Its player still has the traveller's things.
-			travelling = false;
-			tell(Component.translatable("crtconsole.rift.things_elsewhere"));
+			quitWithTraveller();
+			return;
 		}
 		if (guestHasWorld && !riftOpened && PcRifts.hasWorld() && minecraft.level.dimension().equals(dimension) && !isPcGone()) {
 			riftOpened = true;

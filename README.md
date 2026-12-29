@@ -116,7 +116,7 @@ Right-click the PC to start it. Keyboard and mouse then go to the second Minecra
 - If you close a world while the PC is on, it starts again with the same world the next time, and takes you back in if
   you were in there.
 - If it does not start, the reason is in `crtconsole/pc/output.log`.
-- On Windows, Java usually does not reveal how Minecraft was started, so the PC will most likely not start there.
+- It is tested only on macOS so far. On Windows it is started in a different way, which is not tested there yet.
 
 ## Rifts
 
@@ -131,6 +131,7 @@ with everything you carry. **Purple** rifts lead in, to the game on the PC. **Go
 - A **rift shard** opens a rift for three minutes where you use it: inward, or outward if you sneak.
 - You take over the figure in the other game. Its own things are put aside, and it gets them and its old place back when
   you leave.
+- "Save and Quit to Title" over there ends the whole game. When you open your world again, you go on over there.
 - Health, hunger and experience do not travel, and the game mode is that of the other world.
 - If you die over there, you wake up at home where you entered the rift. Your things stay where you died.
 - Room is made at the other end if necessary, and lava is walled off with obsidian. Chests and bedrock are left alone.
@@ -175,5 +176,9 @@ A new console needs an entry in `ConsoleType` and `ConsoleSystem`, a texture and
 | `CRTCONSOLE_TEST_HOME` | a `crtconsole` folder with `cores`, `roms` and `system` to use |
 | `CRTCONSOLE_TEST_GAMES` | games to play on the televisions, as `SNES=title;NINTENDO_64=title` |
 | `CRTCONSOLE_TEST_CANVAS` | Game Boy games to play on the canvas, separated by `;` |
-| `CRTCONSOLE_TEST_PC` | tests only the PC: `1` for the basics, `nested`, `rift` or `resume` for more |
+| `CRTCONSOLE_TEST_PC` | tests only the PC: `1` for the basics, `nested`, `rift`, `resume` or `windows` for more |
 | `CRTCONSOLE_SHOWCASE` | takes the pictures for the project page into this folder |
+
+## License
+
+[MIT](LICENSE). Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.
