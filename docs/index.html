@@ -95,37 +95,38 @@ footer p + p { margin-top: .6rem; }
 <body>
 <header class="hero">
   <div class="wrap">
-    <nav aria-label="Page">
+    <nav data-t-aria-label="nav.label" aria-label="Page">
       <a class="name" href="#top">CRT Console</a>
-      <a href="#televisions">Televisions</a>
+      <a href="#televisions" data-t="nav.tv">Televisions</a>
       <a href="#pc">PC</a>
-      <a href="#rifts">Rifts</a>
-      <a href="#start">Get started</a>
+      <a href="#rifts" data-t="nav.rifts">Rifts</a>
+      <a href="#start" data-t="nav.start">Get started</a>
       <a href="https://github.com/d0m1n1kr/minecraft-inception-mod">GitHub</a>
+      <a id="lang" href="?lang=de" lang="de" hreflang="de">Deutsch</a>
     </nav>
-    <h1 id="top">Play games inside your game</h1>
-    <p>A Fabric mod for Minecraft 26.4.1. Old televisions play real console games, and the PC on your desk runs a second Minecraft that you can walk into.</p>
+    <h1 id="top" data-t="hero.title">Play games inside your game</h1>
+    <p data-t="hero.text">A Fabric mod for Minecraft 26.4.1. Old televisions play real console games, and the PC on your desk runs a second Minecraft that you can walk into.</p>
     <div class="actions">
-      <a class="button" href="#start">Get started</a>
-      <a class="button plain" href="https://github.com/d0m1n1kr/minecraft-inception-mod">View the source</a>
+      <a class="button" href="#start" data-t="hero.start">Get started</a>
+      <a class="button plain" href="https://github.com/d0m1n1kr/minecraft-inception-mod" data-t="hero.source">View the source</a>
     </div>
   </div>
-  <img src="images/canvas.jpg" width="1920" height="840" alt="A Game Boy picture built from thousands of gray blocks floating in the Minecraft sky: the words CRT Console above a house, a small figure and a tree.">
+  <img src="images/canvas.jpg" width="1920" height="840" data-t-alt="hero.alt" alt="A Game Boy picture built from thousands of gray blocks floating in the Minecraft sky: the words CRT Console above a house, a small figure and a tree.">
 </header>
-<div class="note"><div class="wrap">This picture is a running Game Boy program. Every pixel is a block, and the sky is the background.</div></div>
+<div class="note"><div class="wrap" data-t="hero.note">This picture is a running Game Boy program. Every pixel is a block, and the sky is the background.</div></div>
 
 <main>
 <section id="televisions">
   <div class="wrap">
-    <h2>Eight consoles, eight old televisions</h2>
-    <p>Put a television down, right-click it and pick a game. It plays on the screen in the world, and the sound comes from the block. Walk away and the console keeps running. Come back and pick up the controller again.</p>
+    <h2 data-t="tv.title">Eight consoles, eight old televisions</h2>
+    <p data-t="tv.text">Put a television down, right-click it and pick a game. It plays on the screen in the world, and the sound comes from the block. Walk away and the console keeps running. Come back and pick up the controller again.</p>
     <figure class="shot">
-      <img src="images/televisions.jpg" loading="lazy" width="1600" height="483" alt="A row of wooden televisions on barrels, each with a different console in front. One shows a black and white game.">
+      <img src="images/televisions.jpg" loading="lazy" width="1600" height="483" data-t-alt="tv.alt" alt="A row of wooden televisions on barrels, each with a different console in front. One shows a black and white game.">
     </figure>
     <ul class="consoles">
       <li><img src="images/console_snes.png" alt=""><span>Super Nintendo</span></li>
       <li><img src="images/console_nes.png" alt=""><span>NES</span></li>
-      <li><img src="images/console_gb.png" alt=""><span>Game Boy and Color</span></li>
+      <li><img src="images/console_gb.png" alt=""><span data-t="tv.gb">Game Boy and Color</span></li>
       <li><img src="images/console_gba.png" alt=""><span>Game Boy Advance</span></li>
       <li><img src="images/console_n64.png" alt=""><span>Nintendo 64</span></li>
       <li><img src="images/console_nds.png" alt=""><span>Nintendo DS</span></li>
@@ -133,48 +134,48 @@ footer p + p { margin-top: .6rem; }
       <li><img src="images/console_a7800.png" alt=""><span>Atari 7800</span></li>
     </ul>
     <figure class="shot">
-      <video src="images/console.mp4" poster="images/console_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player clicks on the Game Boy television, types the name of a game and starts it. A ball hops through the picture."></video>
-      <figcaption>Click, type a few letters, play.</figcaption>
+      <video src="images/console.mp4" poster="images/console_poster.jpg" width="960" height="540" muted loop playsinline preload="none" data-t-aria-label="tv.film" aria-label="A player clicks on the Game Boy television, types the name of a game and starts it. A ball hops through the picture."></video>
+      <figcaption data-t="tv.caption">Click, type a few letters, play.</figcaption>
     </figure>
-    <p>Battery saves are kept for every game, and you can save and load at any moment with <kbd>F5</kbd> and <kbd>F8</kbd>. Games are not included: <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">here is where yours go</a>.</p>
+    <p data-t="tv.saves">Battery saves are kept for every game, and you can save and load at any moment with <kbd>F5</kbd> and <kbd>F8</kbd>. Games are not included: <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">here is where yours go</a>.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap split">
     <div>
-      <h2>A Game Boy the size of a hill</h2>
-      <p>The block canvas shows Game Boy games as a wall of 160&nbsp;×&nbsp;144 blocks. The lightest shade stays empty, so falling pieces really hang in the sky.</p>
-      <p>Only you see it, it never touches your saved world, and even a scrolling game runs smoothly.</p>
+      <h2 data-t="canvas.title">A Game Boy the size of a hill</h2>
+      <p data-t="canvas.text">The block canvas shows Game Boy games as a wall of 160&nbsp;×&nbsp;144 blocks. The lightest shade stays empty, so falling pieces really hang in the sky.</p>
+      <p data-t="canvas.private">Only you see it, it never touches your saved world, and even a scrolling game runs smoothly.</p>
     </div>
-    <img src="images/canvas_close.jpg" loading="lazy" width="1600" height="900" alt="The same wall from below and close up. The single blocks and their edges can be seen.">
+    <img src="images/canvas_close.jpg" loading="lazy" width="1600" height="900" data-t-alt="canvas.alt" alt="The same wall from below and close up. The single blocks and their edges can be seen.">
   </div>
 </section>
 
 <section id="pc">
   <div class="wrap split">
     <div>
-      <h2>Yes, the PC runs Minecraft</h2>
-      <p>Not a video and not a copy: it starts a second, real Minecraft with its own worlds and shows it on the monitor. Sit down and play, or put another PC in there and go one deeper.</p>
+      <h2 data-t="pc.title">Yes, the PC runs Minecraft</h2>
+      <p data-t="pc.text">Not a video and not a copy: it starts a second, real Minecraft with its own worlds and shows it on the monitor. Sit down and play, or put another PC in there and go one deeper.</p>
       <dl class="keys">
-        <dt><kbd>F10</kbd></dt><dd>Switch between the monitor and the full window</dd>
-        <dt><kbd>F12</kbd></dt><dd>Get up. The game on the PC pauses until you return</dd>
+        <dt><kbd>F10</kbd></dt><dd data-t="pc.f10">Switch between the monitor and the full window</dd>
+        <dt><kbd>F12</kbd></dt><dd data-t="pc.f12">Get up. The game on the PC pauses until you return</dd>
       </dl>
     </div>
-    <video src="images/pc.mp4" poster="images/pc_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player starts the PC, creates a world in the Minecraft on it and walks under cherry trees."></video>
+    <video src="images/pc.mp4" poster="images/pc_poster.jpg" width="960" height="540" muted loop playsinline preload="none" data-t-aria-label="pc.film" aria-label="A player starts the PC, creates a world in the Minecraft on it and walks under cherry trees."></video>
   </div>
 </section>
 
 <section id="rifts" class="band">
   <div class="wrap">
-    <h2>Walk through a rift into the other game</h2>
-    <p>One rift stands beside the PC while a world is open on it, and now and then another tears open near you. Step in and you come out at the same coordinates of the other Minecraft, with everything you carry. The world you left stands still.</p>
+    <h2 data-t="rift.title">Walk through a rift into the other game</h2>
+    <p data-t="rift.text">One rift stands beside the PC while a world is open on it, and now and then another tears open near you. Step in and you come out at the same coordinates of the other Minecraft, with everything you carry. The world you left stands still.</p>
     <figure class="shot">
-      <video src="images/rift.mp4" poster="images/rift_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player walks through a purple rift in a room, comes out under cherry trees in the other game and returns through a golden rift."></video>
+      <video src="images/rift.mp4" poster="images/rift_poster.jpg" width="960" height="540" muted loop playsinline preload="none" data-t-aria-label="rift.film" aria-label="A player walks through a purple rift in a room, comes out under cherry trees in the other game and returns through a golden rift."></video>
     </figure>
     <div class="ways">
-      <div class="in"><h3>Purple leads in</h3><p>To the Minecraft on the PC. You take over the figure there. Its own things are put aside until you leave.</p></div>
-      <div class="out"><h3>Gold leads out</h3><p>Back to the game around you. If you die in there, you wake up at home, and your things stay where you fell.</p></div>
+      <div class="in"><h3 data-t="rift.in">Purple leads in</h3><p data-t="rift.in.text">To the Minecraft on the PC. You take over the figure there. Its own things are put aside until you leave.</p></div>
+      <div class="out"><h3 data-t="rift.out">Gold leads out</h3><p data-t="rift.out.text">Back to the game around you. If you die in there, you wake up at home, and your things stay where you fell.</p></div>
     </div>
   </div>
 </section>
@@ -182,42 +183,42 @@ footer p + p { margin-top: .6rem; }
 <section>
   <div class="wrap pair">
     <div>
-      <img src="images/rift_shard.png" loading="lazy" width="128" height="128" alt="A purple shard">
-      <h3>Rift shard</h3>
-      <p>Craft it from an ender pearl, an amethyst shard and redstone, and open a rift where you want one. Sneak to open it outward.</p>
+      <img src="images/rift_shard.png" loading="lazy" width="128" height="128" data-t-alt="shard.alt" alt="A purple shard">
+      <h3 data-t="shard.title">Rift shard</h3>
+      <p data-t="shard.text">Craft it from an ender pearl, an amethyst shard and redstone, and open a rift where you want one. Sneak to open it outward.</p>
     </div>
     <div>
-      <img src="images/world_chest.png" loading="lazy" width="128" height="128" alt="The lid of a dark chest with a globe on it">
-      <h3>World chest</h3>
-      <p>The same contents in every world, and in the Minecraft on the PC. Put something in here, take it out there.</p>
+      <img src="images/world_chest.png" loading="lazy" width="128" height="128" data-t-alt="chest.alt" alt="The lid of a dark chest with a globe on it">
+      <h3 data-t="chest.title">World chest</h3>
+      <p data-t="chest.text">The same contents in every world, and in the Minecraft on the PC. Put something in here, take it out there.</p>
     </div>
   </div>
   <div class="wrap">
     <figure class="shot">
-      <video src="images/chest.mp4" poster="images/chest_poster.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A player puts diamonds, golden apples and a sword into a world chest, then takes them out of the chest in the other game."></video>
-      <figcaption>In on one side, out on the other: the second chest is in the Minecraft on the PC.</figcaption>
+      <video src="images/chest.mp4" poster="images/chest_poster.jpg" width="960" height="540" muted loop playsinline preload="none" data-t-aria-label="chest.film" aria-label="A player puts diamonds, golden apples and a sword into a world chest, then takes them out of the chest in the other game."></video>
+      <figcaption data-t="chest.caption">In on one side, out on the other: the second chest is in the Minecraft on the PC.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="start" class="band">
   <div class="wrap">
-    <h2>Get started</h2>
-    <p>You need Minecraft Java Edition 26.4.1.</p>
+    <h2 data-t="start.title">Get started</h2>
+    <p data-t="start.need">You need Minecraft Java Edition 26.4.1.</p>
     <ol class="plainlist">
-      <li>Install <a href="https://fabricmc.net/use/installer/">Fabric</a> for Minecraft 26.4.1.</li>
-      <li>Download the mod from the <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases">releases page</a>, and <a href="https://modrinth.com/mod/fabric-api/versions?g=26.4.1">Fabric API</a>.</li>
-      <li>Put both files into the <code>mods</code> folder of your Minecraft folder, and start the Fabric profile.</li>
+      <li data-t="start.fabric">Install <a href="https://fabricmc.net/use/installer/">Fabric</a> for Minecraft 26.4.1.</li>
+      <li data-t="start.mod">Download the mod from the <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases">releases page</a>, and <a href="https://modrinth.com/mod/fabric-api/versions?g=26.4.1">Fabric API</a>.</li>
+      <li data-t="start.folder">Put both files into the <code>mods</code> folder of your Minecraft folder, and start the Fabric profile.</li>
     </ol>
     <div class="actions">
-      <a class="button light" href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases">Download</a>
-      <a class="button plain" href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/INSTALL.md">Step-by-step guide</a>
+      <a class="button light" href="https://github.com/d0m1n1kr/minecraft-inception-mod/releases" data-t="start.download">Download</a>
+      <a class="button plain" href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/INSTALL.md" data-t="start.guide">Step-by-step guide</a>
     </div>
-    <p>All blocks are in the creative inventory on the page “Game Consoles”, and all but the rift itself can be crafted.</p>
+    <p data-t="start.blocks">All blocks are in the creative inventory on the page “Game Consoles”, and all but the rift itself can be crafted.</p>
     <ul class="plainlist">
-      <li><strong>For the televisions and the canvas</strong> you need your own games and the free emulator cores. The <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">guide</a> takes you through it.</li>
-      <li><strong>For the PC and the rifts</strong> you need nothing else. Each extra Minecraft takes about 1.5 GB of memory.</li>
-      <li><strong>This is an early version.</strong> Back up worlds you care about. So far it is tested only on a Mac with Apple silicon. Reports from Windows and Linux are welcome.</li>
+      <li data-t="start.tv"><strong>For the televisions and the canvas</strong> you need your own games and the free emulator cores. The <a href="https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md">guide</a> takes you through it.</li>
+      <li data-t="start.pc"><strong>For the PC and the rifts</strong> you need nothing else. Each extra Minecraft takes about 1.5 GB of memory.</li>
+      <li data-t="start.early"><strong>This is an early version.</strong> Back up worlds you care about. So far it is tested only on a Mac with Apple silicon. Reports from Windows and Linux are welcome.</li>
     </ul>
   </div>
 </section>
@@ -225,10 +226,85 @@ footer p + p { margin-top: .6rem; }
 
 <footer>
   <div class="wrap">
-    <p><a href="https://github.com/d0m1n1kr/minecraft-inception-mod">Source code and full documentation on GitHub</a></p>
-    <p>The mod contains no games, emulator cores or BIOS files. The game in the pictures is a small program made for this page. Not an official Minecraft product, and not approved by or associated with Mojang, Microsoft, Nintendo, Sega or Atari.</p>
+    <p data-t="foot.source"><a href="https://github.com/d0m1n1kr/minecraft-inception-mod">Source code and full documentation on GitHub</a></p>
+    <p data-t="foot.legal">The mod contains no games, emulator cores or BIOS files. The game in the pictures is a small program made for this page. Not an official Minecraft product, and not approved by or associated with Mojang, Microsoft, Nintendo, Sega or Atari.</p>
   </div>
 </footer>
+<script>
+// English is in the page itself. German is laid over it: chosen with the link at the top (?lang=de), or because
+// the browser prefers it. A new text needs data-t="key" (or data-t-alt, data-t-aria-label) above and its German here.
+const german = {
+  "title": "CRT Console – ein Minecraft-Mod mit Minecraft darin",
+  "description": "Ein Fabric-Mod: alte Fernseher, auf denen echte Konsolenspiele laufen, ein Game-Boy-Bild aus Blöcken am Himmel, ein PC, auf dem ein zweites Minecraft läuft, und Risse, durch die du zwischen beiden wechselst.",
+  "nav.tv": "Fernseher",
+  "nav.rifts": "Risse",
+  "nav.start": "Loslegen",
+  "hero.title": "Spiele mitten in deinem Spiel",
+  "hero.text": "Ein Fabric-Mod für Minecraft 26.4.1. Auf alten Fernsehern laufen echte Konsolenspiele, und auf dem PC auf deinem Schreibtisch läuft ein zweites Minecraft, in das du hineingehen kannst.",
+  "hero.start": "Loslegen",
+  "hero.source": "Quellcode ansehen",
+  "hero.note": "Dieses Bild ist ein laufendes Game-Boy-Programm. Jeder Pixel ist ein Block, und der Himmel ist der Hintergrund.",
+  "tv.title": "Acht Konsolen, acht alte Fernseher",
+  "tv.text": "Stell einen Fernseher auf, klick ihn mit rechts an und wähl ein Spiel. Es läuft auf dem Bildschirm in der Welt, und der Ton kommt aus dem Block. Geh ruhig weg, die Konsole läuft weiter. Komm zurück und nimm das Gamepad wieder in die Hand.",
+  "tv.gb": "Game Boy und Color",
+  "tv.caption": "Anklicken, ein paar Buchstaben tippen, spielen.",
+  "tv.saves": "Spielstände auf dem Modul bleiben für jedes Spiel erhalten, und mit <kbd>F5</kbd> und <kbd>F8</kbd> kannst du jederzeit speichern und laden. Spiele sind nicht dabei: <a href=\"https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md\">Hier steht, wohin deine kommen</a> (auf Englisch).",
+  "canvas.title": "Ein Game Boy, so groß wie ein Hügel",
+  "canvas.text": "Die Block-Leinwand zeigt Game-Boy-Spiele als Wand aus 160&nbsp;×&nbsp;144 Blöcken. Der hellste Farbton bleibt leer, deshalb hängen fallende Steine wirklich am Himmel.",
+  "canvas.private": "Nur du siehst sie, deine gespeicherte Welt bleibt unberührt, und selbst ein Spiel mit laufendem Bild bleibt flüssig.",
+  "pc.title": "Ja, auf dem PC läuft Minecraft",
+  "pc.text": "Kein Video und kein Nachbau: Der PC startet ein zweites, echtes Minecraft mit eigenen Welten und zeigt es auf dem Monitor. Setz dich hin und spiel, oder stell dort noch einen PC auf und geh eine Ebene tiefer.",
+  "pc.f10": "Zwischen Monitor und ganzem Fenster wechseln",
+  "pc.f12": "Aufstehen. Das Spiel auf dem PC pausiert, bis du zurückkommst",
+  "rift.title": "Geh durch einen Riss ins andere Spiel",
+  "rift.text": "Neben dem PC steht ein Riss, solange dort eine Welt offen ist, und ab und zu reißt in deiner Nähe ein weiterer auf. Geh hinein, und du kommst an denselben Koordinaten im anderen Minecraft heraus, mit allem, was du trägst. Die Welt, die du verlässt, steht still.",
+  "rift.in": "Lila führt hinein",
+  "rift.in.text": "In das Minecraft auf dem PC. Du übernimmst die Figur dort. Ihre eigenen Sachen werden beiseitegelegt, bis du wieder gehst.",
+  "rift.out": "Gold führt hinaus",
+  "rift.out.text": "Zurück in das Spiel um dich herum. Stirbst du dort drinnen, wachst du zu Hause auf, und deine Sachen bleiben liegen, wo du gefallen bist.",
+  "shard.title": "Riss-Splitter",
+  "shard.text": "Stell ihn aus einer Enderperle, einer Amethystscherbe und Redstone her und öffne einen Riss, wo du willst. Schleiche dabei, damit er nach draußen führt.",
+  "chest.title": "Weltenkiste",
+  "chest.text": "Derselbe Inhalt in jeder Welt, auch im Minecraft auf dem PC. Leg hier etwas hinein und nimm es dort heraus.",
+  "chest.caption": "Auf der einen Seite hinein, auf der anderen heraus: Die zweite Kiste steht im Minecraft auf dem PC.",
+  "start.title": "Loslegen",
+  "start.need": "Du brauchst die Minecraft Java Edition 26.4.1.",
+  "start.fabric": "Installiere <a href=\"https://fabricmc.net/use/installer/\">Fabric</a> für Minecraft 26.4.1.",
+  "start.mod": "Lade den Mod von der <a href=\"https://github.com/d0m1n1kr/minecraft-inception-mod/releases\">Release-Seite</a> herunter, dazu die <a href=\"https://modrinth.com/mod/fabric-api/versions?g=26.4.1\">Fabric API</a>.",
+  "start.folder": "Leg beide Dateien in den Ordner <code>mods</code> in deinem Minecraft-Ordner und starte das Fabric-Profil.",
+  "start.download": "Herunterladen",
+  "start.guide": "Schritt für Schritt (auf Englisch)",
+  "start.blocks": "Alle Blöcke findest du im Kreativinventar auf der Seite „Spielkonsolen“, und bis auf den Riss selbst lassen sich alle herstellen.",
+  "start.tv": "<strong>Für die Fernseher und die Leinwand</strong> brauchst du eigene Spiele und die kostenlosen Emulator-Kerne. Die <a href=\"https://github.com/d0m1n1kr/minecraft-inception-mod/blob/main/ROMS.md\">Anleitung</a> (auf Englisch) führt dich hindurch.",
+  "start.pc": "<strong>Für den PC und die Risse</strong> brauchst du sonst nichts. Jedes weitere Minecraft belegt etwa 1,5 GB Arbeitsspeicher.",
+  "start.early": "<strong>Das ist eine frühe Version.</strong> Sichere Welten, die dir wichtig sind. Getestet ist der Mod bisher nur auf einem Mac mit Apple-Chip. Rückmeldungen von Windows und Linux sind willkommen.",
+  "foot.source": "<a href=\"https://github.com/d0m1n1kr/minecraft-inception-mod\">Quellcode und vollständige Dokumentation auf GitHub</a> (auf Englisch)",
+  "foot.legal": "Der Mod enthält keine Spiele, Emulator-Kerne oder BIOS-Dateien. Das Spiel auf den Bildern ist ein kleines Programm, das für diese Seite entstanden ist. Kein offizielles Minecraft-Produkt und weder von Mojang, Microsoft, Nintendo, Sega oder Atari genehmigt noch mit ihnen verbunden.",
+  "nav.label": "Seite",
+  "hero.alt": "Ein Game-Boy-Bild aus Tausenden grauer Blöcke, die am Minecraft-Himmel schweben: der Schriftzug CRT Console über einem Haus, einer kleinen Figur und einem Baum.",
+  "tv.alt": "Eine Reihe hölzerner Fernseher auf Fässern, vor jedem eine andere Konsole. Auf einem läuft ein Spiel in Schwarz-Weiß.",
+  "tv.film": "Jemand klickt auf den Game-Boy-Fernseher, tippt den Namen eines Spiels und startet es. Ein Ball hüpft durchs Bild.",
+  "canvas.alt": "Dieselbe Wand von unten und aus der Nähe. Die einzelnen Blöcke und ihre Kanten sind zu erkennen.",
+  "pc.film": "Jemand startet den PC, erstellt in dem Minecraft darauf eine Welt und läuft unter Kirschbäumen.",
+  "rift.film": "Jemand geht in einem Raum durch einen lila Riss, kommt im anderen Spiel unter Kirschbäumen heraus und kehrt durch einen goldenen Riss zurück.",
+  "shard.alt": "Ein lila Splitter",
+  "chest.alt": "Der Deckel einer dunklen Kiste mit einem Globus darauf",
+  "chest.film": "Jemand legt Diamanten, goldene Äpfel und ein Schwert in eine Weltenkiste und nimmt sie im anderen Spiel wieder heraus.",
+};
+const known = tag => ["de", "en"].find(lang => (tag || "").toLowerCase().split("-")[0] === lang);
+const stored = value => { try { return value ? localStorage.setItem("lang", value) : localStorage.getItem("lang"); } catch { return null; } };
+const asked = known(new URLSearchParams(location.search).get("lang"));
+if (asked) stored(asked);
+if ((asked || known(stored()) || (navigator.languages || [navigator.language]).map(known).find(Boolean)) === "de") {
+  document.documentElement.lang = "de";
+  document.title = german.title;
+  document.querySelector('meta[name="description"]').content = german.description;
+  document.querySelectorAll("[data-t]").forEach(e => { e.innerHTML = german[e.dataset.t]; });
+  for (const name of ["alt", "aria-label"])
+    document.querySelectorAll(`[data-t-${name}]`).forEach(e => e.setAttribute(name, german[e.getAttribute(`data-t-${name}`)]));
+  Object.assign(document.getElementById("lang"), {href: "?lang=en", lang: "en", hreflang: "en", textContent: "English"});
+}
+</script>
 <script>
 // Films play while they can be seen. Who prefers less motion, or clicks, decides themselves.
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
